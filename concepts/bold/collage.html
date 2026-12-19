@@ -1,134 +1,149 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta name="robots" content="noindex,nofollow"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>MME27 · E: Collage</title>
+<title>MME27 · Maldives Marine Expo, 1–4 April 2027</title>
 <link rel="stylesheet" href="base.css">
-<!-- Kinetic marquee and parallax ideas adapted from cinematic-site-components (MIT, RoboNuggets), rebuilt in CSS + a few lines of JS -->
+<link rel="stylesheet" href="collage.css">
 <style>
-body{background:var(--paper);overflow-x:hidden}
-.bar{position:relative;z-index:10}
-.bar .btn{background:var(--blue);color:#fff}
-.bar nav a{color:var(--ink)}
-/* hero collage */
-.hero{position:relative;height:min(118vh,1100px);margin-top:-8px}
+/* home only */
+.hero{position:relative;height:min(118vh,1100px);margin-top:-8px;overflow-x:clip}
 .lead{position:absolute;left:3vw;top:5vh;z-index:3;width:44vw}
 .hero h1{font-size:clamp(48px,5.8vw,108px);color:var(--ink)}
 .hero h1 em{font-style:normal;color:var(--blue)}
 .v{position:absolute;right:1.5vw;top:2vh;writing-mode:vertical-rl;font-size:clamp(60px,10vw,180px);color:var(--blue);z-index:1;line-height:.8}
-.ph{position:absolute;overflow:hidden;box-shadow:0 18px 40px rgba(7,27,46,.22)}
-.ph img{width:100%;height:100%;object-fit:cover}
-.ph1{left:44vw;top:22vh;width:42vw;height:52vh;transform:rotate(-3deg);z-index:2}
+.ph1{left:44vw;top:22vh;width:40vw;height:52vh;transform:rotate(-3deg);z-index:2}
 .ph2{left:6vw;top:74vh;width:26vw;height:40vh;transform:rotate(2.5deg);z-index:4}
 .ph3{left:30vw;top:88vh;width:18vw;height:24vh;transform:rotate(-5deg);z-index:5}
-.ph4{left:70vw;top:68vh;width:20vw;height:34vh;transform:rotate(4deg);z-index:3}
-.tag{position:absolute;z-index:6;background:var(--yellow);color:var(--ink);padding:18px 22px 16px 34px;transform:rotate(7deg);font-family:'Clash Display';font-weight:700;line-height:1;clip-path:polygon(14px 0,100% 0,100% 100%,14px 100%,0 50%)}
-.tag small{display:block;font-family:Roboto;font-weight:500;font-size:14px;margin-bottom:6px}
-.tag b{font-size:clamp(28px,3vw,46px)}
-.t1{left:78vw;top:16vh}
-.t2{left:52vw;top:84vh;background:#fff;transform:rotate(-6deg)}
-.cta{margin-top:28px;display:flex;gap:10px;flex-wrap:wrap}
-.btn.b{background:var(--blue);color:#fff}.btn.k{border:2px solid var(--ink);padding:12px 20px}
-/* diagonal marquee */
-.band{position:relative;z-index:8;transform:rotate(-4deg);margin:-40px -5vw 0;background:var(--cyan);color:var(--ink);overflow:hidden;padding:14px 0}
-.band .run{display:flex;width:max-content;animation:run 26s linear infinite}
-.band span{font-family:'Clash Display';font-weight:700;font-size:clamp(36px,5vw,72px);padding-right:.5em;white-space:nowrap}
-.band2{transform:rotate(3deg);background:var(--ink);color:#fff;margin-top:-30px}
-.band2 .run{animation-direction:reverse}
-@keyframes run{to{transform:translateX(-50%)}}
-body.still .band .run{animation-play-state:paused}
-.pause{position:relative;z-index:9;display:block;margin:18px 3vw 0 auto;font:700 14px Roboto,sans-serif;background:none;border:2px solid var(--ink);border-radius:999px;padding:8px 14px;cursor:pointer;color:var(--ink)}
-/* who: inline images in type */
+.ph4{left:66vw;top:68vh;width:20vw;height:34vh;transform:rotate(4deg);z-index:3}
+.t1{left:66vw;top:13vh;white-space:nowrap}
+.t2{left:50vw;top:82vh;transform:rotate(-6deg)}
+.bands{overflow-x:clip;padding-bottom:4px}
+/* three ways in */
+.ways{position:relative;padding:150px 3vw 110px;min-height:900px}
+.ways .wph{right:4vw;top:110px;width:40vw;height:640px;transform:rotate(3deg);z-index:1}
+.way{position:relative;z-index:2;display:flex;width:max-content;max-width:100%;align-items:flex-end;text-decoration:none;color:var(--ink);background:#fff;padding:.06em .18em 0;box-shadow:0 14px 34px rgba(7,27,46,.18);transition:transform .25s var(--ease)}
+.way .d{font-size:clamp(84px,14.5vw,250px);line-height:.86}
+.way .fact{position:absolute;left:100%;bottom:18%;margin-left:-14px;background:var(--yellow);color:var(--ink);font:500 15px/1.25 Roboto;padding:12px 16px 12px 28px;clip-path:polygon(12px 0,100% 0,100% 100%,12px 100%,0 50%);transform:rotate(6deg);white-space:nowrap}
+.way .fact b{display:block;font-family:'Clash Display';font-weight:700;font-size:24px}
+.w2 .fact{left:auto;right:40px;bottom:auto;top:-40px;margin:0;transform:rotate(-5deg)}
+.w1{transform:rotate(-3deg);margin-left:1vw}
+.w2{transform:rotate(2deg);margin:-14px 0 0 16vw;background:var(--blue);color:#fff}
+.w3{transform:rotate(-1.5deg);margin:-10px 0 0 5vw;background:var(--ink);color:#fff}
+.w1:hover{transform:rotate(-1deg) translateX(10px)}.w2:hover{transform:rotate(0) translateX(10px)}.w3:hover{transform:rotate(0) translateX(10px)}
+/* who: inline photos in type */
 .who{padding:140px 3vw 120px;font-family:'Clash Display';font-weight:700;font-size:clamp(40px,6.4vw,112px);line-height:1.02;letter-spacing:-.02em}
 .who p{margin:0}
 .who .r{text-align:right}
-.who img{display:inline-block;height:.82em;width:1.5em;object-fit:cover;border-radius:999px;vertical-align:-.08em;margin:0 .08em}
 .who .k{color:var(--blue)}
 .who .cap{font-family:Roboto;font-weight:500;font-size:16px;letter-spacing:0;margin-top:28px;color:#3b5068}
 /* tickets */
-.tix{position:relative;background:var(--blue);color:#fff;padding:120px 3vw 160px;display:grid;grid-template-columns:repeat(12,1fr);gap:20px;overflow:hidden}
-.tix h2{grid-column:1/6;font-size:clamp(48px,6vw,104px);align-self:start}
-.tk{background:#fff;color:var(--ink);padding:28px 28px 24px;position:relative;
- -webkit-mask:radial-gradient(circle 14px at 0 62%,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 14px at 100% 62%,#0000 98%,#000) right/51% 100% no-repeat;
- mask:radial-gradient(circle 14px at 0 62%,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 14px at 100% 62%,#0000 98%,#000) right/51% 100% no-repeat}
-.tk .n{font-weight:700}.tk .s{font-size:15px;color:#3b5068}
-.tk .p{font-family:'Clash Display';font-weight:700;font-size:clamp(44px,4.4vw,72px);line-height:1;margin-top:34px;padding-top:22px;border-top:2px dashed #b9c7d4}
-.tk .p small{font-family:Roboto;font-size:15px;font-weight:500;color:#3b5068;margin-left:6px}
+.tix{position:relative;background:var(--blue);color:#fff;padding:120px 3vw 160px;display:grid;grid-template-columns:repeat(12,1fr);gap:20px}
+.tix h2{grid-column:1/6;align-self:start}
 .k1{grid-column:7/10;grid-row:1;transform:rotate(-4deg);margin-top:20px}
 .k2{grid-column:10/13;grid-row:1;transform:rotate(3deg);margin-top:120px}
-.k3{grid-column:5/9;grid-row:2;transform:rotate(-2deg);margin-top:-30px;background:var(--yellow)}
+.k3{grid-column:5/9;grid-row:2;transform:rotate(-2deg);margin-top:-30px}
 .tix .note{grid-column:1/5;grid-row:2;align-self:end;font-size:17px;max-width:32ch}
+.tix .note a{color:#fff;font-weight:700}
 /* days pinned like paper */
-.days{position:relative;padding:120px 3vw 140px;display:grid;grid-template-columns:repeat(4,1fr);gap:2vw}
-.days h2{grid-column:1/-1;font-size:clamp(48px,6vw,104px);margin-bottom:30px}
-.dy{background:#fff;padding:26px;box-shadow:0 10px 30px rgba(7,27,46,.14)}
-.dy:nth-child(2){transform:rotate(-2deg) translateY(30px)}.dy:nth-child(3){transform:rotate(1.5deg)}.dy:nth-child(4){transform:rotate(-1deg) translateY(50px)}.dy:nth-child(5){transform:rotate(2deg) translateY(10px)}
-.dy h3{font-size:72px}.dy h3 small{display:block;font-family:Roboto;font-weight:700;font-size:15px;letter-spacing:.1em;color:var(--blue);margin-bottom:8px}
-.dy li{list-style:none;padding:10px 0;border-top:1px solid #d5dee7;font-size:17px}
-.dy li b{display:block;font-family:'Clash Display';font-weight:600;font-size:22px}
-.foot{background:var(--ink);color:#fff;padding:80px 3vw;display:flex;justify-content:space-between;align-items:end;flex-wrap:wrap;gap:30px}
-.foot a.big{font-family:'Clash Display';font-weight:700;font-size:clamp(36px,5vw,84px);text-decoration:none;line-height:1}
-.ph,.tag,.tk{transition:transform .2s var(--ease)}
+.days{position:relative;padding:120px 3vw 160px;display:grid;grid-template-columns:repeat(4,1fr);gap:2vw}
+.days h2{grid-column:1/-1;margin-bottom:30px}
+.days .pin:nth-child(2){transform:rotate(-2deg) translateY(30px)}.days .pin:nth-child(3){transform:rotate(1.5deg)}.days .pin:nth-child(4){transform:rotate(-1deg) translateY(50px)}.days .pin:nth-child(5){transform:rotate(2deg) translateY(10px)}
+.days h3{font-size:72px}.days h3 small{display:block;font-family:Roboto;font-weight:700;font-size:15px;letter-spacing:.1em;color:var(--blue);margin-bottom:8px}
+.days li{list-style:none;padding:10px 0;border-top:1px solid #d5dee7;font-size:17px}
+.days li b{display:block;font-family:'Clash Display';font-weight:600;font-size:22px}
+.days .more{grid-column:1/-1;margin-top:70px;font-weight:700}
 @media (max-width:760px){
  .hero{height:auto;padding:10px 20px 70px;display:grid;grid-template-columns:1fr 1fr;gap:12px}
  .hero>*{position:relative!important;left:auto!important;top:auto!important;width:auto!important;height:auto!important}
- .lead{grid-column:1/3}.hero h1{font-size:13vw}
+ .lead{grid-column:1/3}.hero h1{font-size:12.4vw}
  .v{display:none}
  .ph{aspect-ratio:4/5}.ph1{grid-column:1/3;aspect-ratio:4/3}
  .t1{grid-column:2;justify-self:end;align-self:start;margin-top:-50px}.t2{display:none}
+ .ways{padding:90px 20px 60px;min-height:0}
+ .ways .wph{position:relative;right:auto;top:auto;width:100%;height:auto;aspect-ratio:4/3;margin-bottom:-30px}
+ .way{flex-direction:column;align-items:flex-start;padding:.1em .22em .3em;margin-left:0;margin-top:14px}
+ .way .d{font-size:15.5vw}
+ .way .fact{position:static;transform:none;margin:6px 0 4px;white-space:normal}
+ .w2{margin-left:5vw}.w3{margin-left:2vw}
+ .who{padding:90px 20px;font-size:10.4vw}
  .tix{grid-template-columns:1fr;padding:80px 20px 100px}.tix>*{grid-column:1!important;grid-row:auto!important;margin-top:0!important}
- .k2{margin-left:12vw!important}.days{grid-template-columns:1fr;padding:80px 20px}
- .dy{transform:none!important}.who{padding:90px 20px}
+ .k2{margin-left:10vw}
+ .days{grid-template-columns:1fr;padding:80px 20px;gap:18px}
+ .days .pin{transform:rotate(-1deg)!important}.days .pin:nth-child(odd){transform:rotate(1deg)!important}
+ .days .more{margin-top:20px}
 }
 </style></head>
 <body>
-<header class="bar"><img src="../brand/mme27-logo-compact-blue.svg" alt="MME27 Maldives Marine Expo">
-<nav><a href="#">Exhibit</a><a href="#">Floorplan</a><a href="#">Sponsor</a><a href="#">Programme</a><a href="#">Contact</a></nav>
-<a class="btn" href="#">Book a stall</a></header>
-
+<header class="bar"><a class="logo" href="collage.html" aria-current="page"><img src="../brand/mme27-logo-compact-blue.svg" alt="MME27 Maldives Marine Expo, home"></a>
+<nav id="nav" aria-label="Main"><a href="collage-exhibit.html">Exhibit</a><a href="collage-floorplan.html">Floorplan</a><a href="collage-sponsor.html">Sponsor</a><a href="collage-programme.html">Programme</a><a href="collage-contact.html">Contact</a></nav>
+<div class="right"><a class="btn" href="collage-floorplan.html">Book a stall</a><button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button></div></header>
+<main>
 <section class="hero">
  <div class="v d" aria-hidden="true">1–4.04.27</div>
  <div class="lead"><h1 class="d">Boats, engines and <em>6,900 people</em> on one walkway.</h1>
- <div class="cta"><a class="btn b" href="#">Book a stall</a><a class="btn k" href="#">Plan your visit</a></div></div>
+ <div class="cta"><a class="btn b" href="collage-floorplan.html">Book a stall</a><a class="btn k" href="collage-programme.html">Plan your visit</a></div></div>
  <div class="ph ph1" data-sp="-.08"><img src="../brand/media-kit-2026-photos/yacht-cover.jpg" alt="A yacht off a Maldives sandbank"></div>
  <div class="ph ph2" data-sp=".06"><img src="../brand/media-kit-2026-photos/hero-2026.jpg" alt="Visitors look at engines at MME 2026"></div>
  <div class="ph ph3" data-sp="-.14"><img src="../brand/media-kit-2026-photos/p-006-014.jpg" alt="A stall at MME 2026"></div>
- <div class="ph ph4" data-sp=".1"><img src="../brand/media-kit-2026-photos/p-004-005.jpg" alt="Boats on display"></div>
+ <div class="ph ph4" data-sp=".1"><img src="../brand/media-kit-2026-photos/p-004-005.jpg" alt="Visitors at a dive stall at MME 2026"></div>
  <div class="tag t1" data-sp="-.2"><small>Stalls from</small><b>USD 1,400</b></div>
- <div class="tag t2" data-sp=".16"><small>Central Park</small><b>Hulhumalé</b></div>
+ <div class="tag wt t2" data-sp=".16"><small>Central Park</small><b>Hulhumalé</b></div>
 </section>
 
+<div class="bands">
 <div class="band" aria-hidden="true"><div class="run"><span>EXHIBIT · SPONSOR · VISIT · 1–4 APRIL 2027 ·</span><span>EXHIBIT · SPONSOR · VISIT · 1–4 APRIL 2027 ·</span></div></div>
 <div class="band band2" aria-hidden="true"><div class="run"><span>BOATS · ENGINES · DIVE GEAR · RESORTS · FISHING ·</span><span>BOATS · ENGINES · DIVE GEAR · RESORTS · FISHING ·</span></div></div>
+<button class="pause" type="button" aria-pressed="false">Pause the moving words</button>
+</div>
 
-<button class="pause" type="button" aria-pressed="false" onclick="const on=document.body.classList.toggle('still');this.setAttribute('aria-pressed',on);this.textContent=on?'Play the moving words':'Pause the moving words'">Pause the moving words</button>
+<section class="ways" aria-labelledby="ways-h">
+ <h2 class="sr" id="ways-h">Three ways in</h2>
+ <div class="ph wph" data-sp=".05"><img src="../brand/media-kit-2026-photos/p-004-007.jpg" alt="Crowds on the walkway at MME 2026"></div>
+ <a class="way w1" href="collage-exhibit.html"><span class="d">EXHIBIT</span><span class="fact"><b>USD 1,400</b>stalls from</span></a>
+ <a class="way w2" href="collage-sponsor.html"><span class="d">SPONSOR</span><span class="fact"><b>USD 4,950</b>premium sponsor</span></a>
+ <a class="way w3" href="collage-programme.html"><span class="d">VISIT</span><span class="fact"><b>Until 22:00</b>stage every evening</span></a>
+</section>
+
 <section class="who">
- <p>Resort brands <img src="../brand/media-kit-2026-photos/p-004-002.jpg" alt=""> dive schools,</p>
- <p class="r">boat builders <img src="../brand/media-kit-2026-photos/p-006-011.jpg" alt=""> <span class="k">liveaboards,</span></p>
- <p>the pole and line <img src="../brand/media-kit-2026-photos/p-004-007.jpg" alt=""> fishing</p>
+ <p>Resort brands <img class="inl" src="../brand/media-kit-2026-photos/p-004-002.jpg" alt=""> dive schools,</p>
+ <p class="r">boat builders <img class="inl" src="../brand/media-kit-2026-photos/p-006-011.jpg" alt=""> <span class="k">liveaboards,</span></p>
+ <p>the pole and line <img class="inl" src="../brand/media-kit-2026-photos/p-004-007.jpg" alt=""> fishing</p>
  <p class="r">community and <span class="k">private owners.</span></p>
- <p class="cap">Who came to MME 2026. 175 stalls, 82% of exhibitors happy they came.</p>
+ <p class="cap">Who came to MME 2026. 175+ stalls, and 82% of exhibitors were satisfied.</p>
 </section>
 
 <section class="tix">
- <h2 class="d">Take a ticket.</h2>
+ <h2 class="d h2">Take a ticket.</h2>
  <div class="tk k1" data-sp="-.06"><div class="n">Bare space</div><div class="s">3 × 3 m · S, C</div><div class="p">1,400<small>USD</small></div></div>
  <div class="tk k2" data-sp=".05"><div class="n">Booth, fitted</div><div class="s">3 × 3 m · walls, table, chairs, lights</div><div class="p">1,700<small>USD</small></div></div>
- <div class="tk k3" data-sp="-.03"><div class="n">Outdoor</div><div class="s">5 × 5 m · room for a boat</div><div class="p">1,850<small>USD</small></div></div>
- <p class="note">Plus GST. Corners cost a little more. Order backdrops and floors by 5 January 2027.</p>
+ <div class="tk y k3" data-sp="-.03"><div class="n">Outdoor</div><div class="s">5 × 5 m · room for a boat</div><div class="p">1,850<small>USD</small></div></div>
+ <p class="note">Plus GST. Corners cost a little more. Order backdrops and floors by 5 January 2027. <a href="collage-exhibit.html">All stall details</a></p>
 </section>
 
 <section class="days">
- <h2 class="d">Four days, pinned up.</h2>
- <div class="dy"><h3 class="d"><small>THURSDAY</small>01</h3><ul><li><b>16:00</b>Grand opening</li><li><b>Evening</b>Stage until 22:00</li></ul></div>
- <div class="dy"><h3 class="d"><small>FRIDAY</small>02</h3><ul><li><b>09:00</b>Discover dives</li><li><b>20:30</b>Captains' networking</li></ul></div>
- <div class="dy"><h3 class="d"><small>SATURDAY</small>03</h3><ul><li><b>All day</b>Stalls and boats</li><li><b>Evening</b>Stage until 22:00</li></ul></div>
- <div class="dy"><h3 class="d"><small>SUNDAY</small>04</h3><ul><li><b>09:00</b>Discover dives</li><li><b>21:30</b>Closing ceremony</li></ul></div>
+ <h2 class="d h2">Four days, pinned up.</h2>
+ <div class="pin"><h3 class="d"><small>THURSDAY</small>01</h3><ul><li><b>16:00</b>Grand opening</li><li><b>Evening</b>Stage until 22:00</li></ul></div>
+ <div class="pin"><h3 class="d"><small>FRIDAY</small>02</h3><ul><li><b>09:00</b>Discover dives</li><li><b>20:30</b>Captains' networking</li></ul></div>
+ <div class="pin"><h3 class="d"><small>SATURDAY</small>03</h3><ul><li><b>All day</b>Stalls and boats</li><li><b>Evening</b>Stage until 22:00</li></ul></div>
+ <div class="pin"><h3 class="d"><small>SUNDAY</small>04</h3><ul><li><b>09:00</b>Discover dives</li><li><b>21:30</b>Closing ceremony</li></ul></div>
+ <a class="more" href="collage-programme.html">The full programme</a>
 </section>
-
-<footer class="foot"><a class="big" href="tel:+9607701090">+960 770 1090</a><a class="big" href="mailto:info@marineexpo.mv">info@marineexpo.mv</a></footer>
+</main>
+<footer class="foot">
+ <div><a class="big" href="tel:+9607701090">+960 770 1090</a><a class="big" href="mailto:info@marineexpo.mv">info@marineexpo.mv</a></div>
+ <ul><li><a href="https://wa.me/9607701090">WhatsApp +960 770 1090</a></li><li><a href="https://linktr.ee/marineexpo">linktr.ee/marineexpo</a></li><li><a href="collage-floorplan.html">Book a stall</a></li></ul>
+ <div class="org"><span>MME27 · 1–4 April 2027 · Central Park, Hulhumalé · by MEDIUM Events</span><span><a href="collage-exhibit.html">Exhibit</a><a href="collage-sponsor.html">Sponsor</a><a href="collage-programme.html">Programme</a><a href="collage-contact.html">Contact</a></span></div>
+</footer>
 <script>
+document.querySelector('.pause').addEventListener('click',function(){const on=document.body.classList.toggle('still');this.setAttribute('aria-pressed',on);this.textContent=on?'Play the moving words':'Pause the moving words'});
+</script>
+<script>
+(()=>{const b=document.querySelector('.menu'),n=document.getElementById('nav');
+const set=o=>{b.setAttribute('aria-expanded',o);n.classList.toggle('open',o);b.textContent=o?'Close':'Menu'};
+b.addEventListener('click',()=>set(b.getAttribute('aria-expanded')!=='true'));
+addEventListener('keydown',e=>{if(e.key==='Escape'&&b.getAttribute('aria-expanded')==='true'){set(false);b.focus()}});
 if(!matchMedia('(prefers-reduced-motion:reduce)').matches&&innerWidth>760){
  const els=[...document.querySelectorAll('[data-sp]')].map(el=>({el,sp:+el.dataset.sp,base:getComputedStyle(el).transform}));
  const f=()=>{const y=scrollY;els.forEach(o=>{o.el.style.transform=`translate3d(0,${y*o.sp}px,0) ${o.base==='none'?'':o.base}`})};
- addEventListener('scroll',()=>requestAnimationFrame(f),{passive:true});f()}
+ addEventListener('scroll',()=>requestAnimationFrame(f),{passive:true});f()}})();
 </script>
 </body></html>

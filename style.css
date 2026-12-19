@@ -106,8 +106,9 @@ h2{font-size:clamp(34px,4.4vw,54px);line-height:1.05}
 .btn{display:inline-flex;align-items:center;height:46px;padding:0 22px;background:var(--blue);color:#fff;text-decoration:none;font-weight:700;font-size:15px;border-radius:999px;white-space:nowrap}
 .btn:hover,.btn:focus-visible{background:#0B5290}
 .btn::after{content:"\2192";margin-left:10px}
-.look-grid{display:grid;grid-template-columns:2.2fr 1fr .62fr;gap:16px;align-items:start}
-.lg-side{display:grid;gap:16px}
+.look-grid{display:grid;grid-template-columns:3fr 1fr;gap:16px;align-items:start}
+.look-pages{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:16px}
+.look-pages figcaption{padding:8px 12px;font-size:13px}
 
 /* Needs */
 .checklist{display:grid;grid-template-columns:1fr 1fr;gap:0 48px}
@@ -143,8 +144,9 @@ a:focus-visible,.btn:focus-visible{outline:3px solid var(--yellow);outline-offse
 @media (max-width:900px){
   .points,.checklist,.steps,.brand,.path,.type{grid-template-columns:1fr}
   .path li::after{display:none}
-  .look-grid{grid-template-columns:1fr 1fr}
-  .look-grid .lg-home{grid-column:1/-1}
+  .look-grid{grid-template-columns:1fr}
+  .lg-mob{max-width:320px}
+  .look-pages{grid-template-columns:1fr 1fr}
   .sm-tree{grid-template-columns:1fr 1fr}
 }
 @media (max-width:560px){
@@ -155,3 +157,4 @@ a:focus-visible,.btn:focus-visible{outline:3px solid var(--yellow);outline-offse
   .swatches{grid-template-columns:1fr 1fr 1fr}
   .sm-menu{margin-left:0}.sm-cta{margin-left:0}
 }
+.lg-mob img{aspect-ratio:390/700;object-fit:cover;object-position:top}

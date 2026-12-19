@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta name="robots" content="noindex,nofollow"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Exhibit · MME27</title>
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="collage.css">
+<style>
+.open{min-height:760px}
+.open .txt{width:50vw}
+.o1{left:55vw;top:60px;width:38vw;height:300px;transform:rotate(3deg);z-index:2}
+.o2{left:63vw;top:300px;width:20vw;height:420px;transform:rotate(-4deg);z-index:3}
+.ot{left:50vw;top:520px;transform:rotate(-5deg)}
+/* stall rows: photo with a ticket laid over it */
+.stalls{padding:60px 3vw 120px}
+.stalls h2{max-width:12ch}
+.stalls .sub{max-width:52ch;margin-top:20px}
+.row{position:relative;display:grid;grid-template-columns:repeat(12,1fr);margin-top:90px;align-items:center}
+.row .ph{position:relative;height:420px;grid-row:1}
+.row .tk{grid-row:1;z-index:2;padding:34px}
+.row .tk h3{font-size:clamp(34px,3.4vw,54px)}
+.row .tk p{margin-top:12px;font-size:16px}
+.row .tk .p{margin-top:24px}
+.row .tk .c{display:block;font:500 15px Roboto;color:#3b5068;margin-top:8px}
+.row .tk a{display:inline-block;margin-top:16px;font-weight:700}
+.r1 .ph{grid-column:1/7;transform:rotate(-2deg)}.r1 .tk{grid-column:6/10;transform:rotate(3deg)}
+.r2 .ph{grid-column:7/13;transform:rotate(2.5deg)}.r2 .tk{grid-column:3/8;transform:rotate(-2deg)}
+.r3 .ph{grid-column:2/8;transform:rotate(-1.5deg)}.r3 .tk{grid-column:7/11;transform:rotate(2deg)}
+.r3 .tk.y .c{color:var(--ink)}
+/* extras sentence */
+.extras{background:var(--ink);color:#fff;padding:120px 3vw;font-family:'Clash Display';font-weight:700;font-size:clamp(34px,4.6vw,80px);line-height:1.08;letter-spacing:-.02em}
+.extras p{max-width:20ch}
+.extras .tag{position:relative;display:inline-block;font-size:.6em;padding:10px 20px 8px 30px;transform:rotate(-4deg);vertical-align:.1em}
+.extras .fine{font:500 17px/1.5 Roboto;letter-spacing:0;margin-top:30px;color:#d5dee7;max-width:48ch}
+/* steps pinned down a diagonal */
+.steps{padding:120px 3vw 140px;position:relative}
+.steps ol{list-style:none;position:relative;height:640px;margin-top:40px}
+.steps li{position:absolute;width:min(420px,32vw)}
+.steps li .d{font-size:120px;color:var(--blue);display:block;margin-bottom:10px}
+.steps li h3{font-family:'Clash Display';font-weight:600;font-size:30px;margin-bottom:8px}
+.steps li a{font-weight:700}
+.s1{left:0;top:0;transform:rotate(-3deg)}
+.s2{left:30vw;top:150px;transform:rotate(2deg);z-index:2}
+.s3{left:60vw;top:300px;transform:rotate(-1.5deg)}
+.steps .note{position:absolute;left:4vw;top:400px;max-width:26ch;font-size:16px}
+/* proof sentence with inline photos */
+.proof{padding:110px 3vw 160px;position:relative}
+.proof p.big{font-family:'Clash Display';font-weight:700;font-size:clamp(38px,5.4vw,96px);line-height:1.04;letter-spacing:-.02em;max-width:17ch}
+.proof .k{color:var(--blue)}
+.proof .who{max-width:44ch;margin-top:30px;font-size:18px}
+.wall{position:relative;width:min(760px,56vw);margin:80px 0 0 auto;transform:rotate(-2deg)}
+.wall .ph{position:relative;aspect-ratio:1800/1230}
+.wall .tag{left:-60px;top:-40px;transform:rotate(-7deg)}
+@media (max-width:760px){
+ .open{min-height:0;display:flex;flex-direction:column}
+ .open .txt{width:auto}
+ .open .ph,.open .tag{position:relative;left:auto;top:auto;width:auto}
+ .o1{height:200px;margin-top:40px}.o2{width:56%;height:260px;margin:-60px 0 0 auto}
+ .ot{align-self:flex-start;margin-top:-50px}
+ .stalls{padding:40px 20px 80px}
+ .row{display:block;margin-top:60px}
+ .row .ph{height:220px}
+ .row .tk{margin:-50px 10px 0;padding:26px}
+ .extras{padding:80px 20px}
+ .steps{padding:80px 20px}
+ .steps ol{height:auto;display:grid;gap:22px}
+ .steps li{position:relative;left:auto;top:auto;width:auto}
+ .steps li .d{font-size:80px}
+ .steps .note{position:static}
+ .proof{padding:80px 20px 100px}
+ .wall{width:auto;margin-top:70px}.wall .tag{left:-6px;top:-44px}
+}
+</style></head>
+<body>
+<header class="bar"><a class="logo" href="collage.html"><img src="../brand/mme27-logo-compact-blue.svg" alt="MME27 Maldives Marine Expo, home"></a>
+<nav id="nav" aria-label="Main"><a href="collage-exhibit.html" aria-current="page">Exhibit</a><a href="collage-floorplan.html">Floorplan</a><a href="collage-sponsor.html">Sponsor</a><a href="collage-programme.html">Programme</a><a href="collage-contact.html">Contact</a></nav>
+<div class="right"><a class="btn" href="collage-floorplan.html">Book a stall</a><button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button></div></header>
+<main>
+<section class="open">
+ <div class="txt">
+ <h1 class="d">Exhibit at MME27.</h1>
+ <p class="intro">Meet resort buyers, operators and boat owners over four days at Central Park, Hulhumalé. In 2026, 175+ stalls were sold and 82% of exhibitors were satisfied.</p>
+ <div class="cta"><a class="btn b" href="collage-floorplan.html">Choose a stall on the floorplan</a><a class="btn k" href="https://wa.me/9607701090">WhatsApp the sales team</a></div>
+ </div>
+ <div class="ph o1" data-sp="-.06"><img src="../brand/media-kit-2026-photos/p-004-001.jpg" alt="Stalls along the walkway at MME 2026"></div>
+ <div class="ph o2" data-sp=".05"><img src="../brand/media-kit-2026-photos/p-011-026.jpg" alt="An exhibitor at MME 2026"></div>
+ <div class="tag ot" data-sp="-.12"><small>Order extras by</small><b>5 January 2027</b></div>
+</section>
+
+<section class="stalls">
+ <h2 class="d h2">Three kinds of stall.</h2>
+ <p class="sub mut">Indoors and outdoors. Corner stalls cost a little more. All prices are in US dollars and exclude GST.</p>
+ <div class="row r1">
+  <div class="ph"><img src="../brand/media-kit-2026-photos/p-004-007.jpg" alt="Bare space stalls at MME 2026"></div>
+  <div class="tk"><h3 class="d">Bare space</h3><p>3 × 3 m (9 m²). Bring your own stand. Includes the space and 1 power socket.</p>
+   <div class="p">1,400<small>USD</small></div><span class="c">Corner USD 1,700</span><a href="collage-floorplan.html">See free S stalls</a></div>
+ </div>
+ <div class="row r2">
+  <div class="ph"><img src="../brand/media-kit-2026-photos/p-006-014.jpg" alt="A fitted booth at MME 2026"></div>
+  <div class="tk"><h3 class="d">Booth</h3><p>3 × 3 m with walls. A table, 2 chairs, 2 spotlights, a dustbin, a power socket and your name on the fascia.</p>
+   <div class="p">1,700<small>USD</small></div><span class="c">Corner USD 1,900</span><a href="collage-floorplan.html">See free S stalls</a></div>
+ </div>
+ <div class="row r3">
+  <div class="ph"><img src="../brand/media-kit-2026-photos/p-006-011.jpg" alt="Boats on the outdoor display at MME 2026"></div>
+  <div class="tk y"><h3 class="d">Outdoor space</h3><p>5 × 5 m (25 m²) outdoors, room for a boat. Includes the space and 1 power socket.</p>
+   <div class="p">1,850<small>USD</small></div><span class="c">Corner USD 2,000</span><a href="collage-floorplan.html">See free outdoor stalls</a></div>
+ </div>
+</section>
+
+<section class="extras">
+ <h2 class="sr">Extras</h2>
+ <p>Backdrops from USD 385. Raised floors from USD 650. Order by <span class="tag">5 January 2027</span></p>
+ <p class="fine">Orders after that date cost 18% more.</p>
+</section>
+
+<section class="steps">
+ <h2 class="d h2">How booking works</h2>
+ <ol>
+  <li class="pin s1"><span class="d">1</span><h3>Choose a stall</h3>Pick a free stall on the <a href="collage-floorplan.html">floorplan</a>, or tell us the area and size you want.</li>
+  <li class="pin s2"><span class="d">2</span><h3>Message the sales team</h3>WhatsApp or call +960 770 1090, email info@marineexpo.mv, or book through <a href="https://linktr.ee/marineexpo">linktr.ee/marineexpo</a>.</li>
+  <li class="pin s3"><span class="d">3</span><h3>Confirm and order extras</h3>The team confirms your stall. Order backdrops or raised flooring by 5 January 2027.</li>
+ </ol>
+ <p class="note mut">Stalls go first come, first served. Payment steps are still to be confirmed with MEDIUM Events.</p>
+</section>
+
+<section class="proof">
+ <h2 class="sr">Who comes to MME</h2>
+ <p class="big">In 2026, <span class="k">6,900+ visitors</span> <img class="inl" src="../brand/media-kit-2026-photos/hero-2026.jpg" alt=""> walked past 175+ stalls. 1,580+ trade VIPs <img class="inl" src="../brand/media-kit-2026-photos/p-004-002.jpg" alt=""> were invited.</p>
+ <p class="who">Resort and hotel brands, guesthouse and liveaboard operators and developers, watersports and dive schools, boat builders, the pole and line fishing community, private boat owners and families from across the Maldives.</p>
+ <div class="wall"><div class="ph"><img src="../brand/media-kit-2026-photos/logo-wall.jpg" alt="Logos of brands that have exhibited at MME"></div>
+ <div class="tag"><small>Exhibited at MME</small><b>130+ brands</b></div></div>
+</section>
+</main>
+<footer class="foot">
+ <div><a class="big" href="tel:+9607701090">+960 770 1090</a><a class="big" href="mailto:info@marineexpo.mv">info@marineexpo.mv</a></div>
+ <ul><li><a href="https://wa.me/9607701090">WhatsApp +960 770 1090</a></li><li><a href="https://linktr.ee/marineexpo">linktr.ee/marineexpo</a></li><li><a href="collage-floorplan.html">Book a stall</a></li></ul>
+ <div class="org"><span>MME27 · 1–4 April 2027 · Central Park, Hulhumalé · by MEDIUM Events</span><span><a href="collage-exhibit.html">Exhibit</a><a href="collage-sponsor.html">Sponsor</a><a href="collage-programme.html">Programme</a><a href="collage-contact.html">Contact</a></span></div>
+</footer>
+<script>
+(()=>{const b=document.querySelector('.menu'),n=document.getElementById('nav');
+const set=o=>{b.setAttribute('aria-expanded',o);n.classList.toggle('open',o);b.textContent=o?'Close':'Menu'};
+b.addEventListener('click',()=>set(b.getAttribute('aria-expanded')!=='true'));
+addEventListener('keydown',e=>{if(e.key==='Escape'&&b.getAttribute('aria-expanded')==='true'){set(false);b.focus()}});
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches&&innerWidth>760){
+ const els=[...document.querySelectorAll('[data-sp]')].map(el=>({el,sp:+el.dataset.sp,base:getComputedStyle(el).transform}));
+ const f=()=>{const y=scrollY;els.forEach(o=>{o.el.style.transform=`translate3d(0,${y*o.sp}px,0) ${o.base==='none'?'':o.base}`})};
+ addEventListener('scroll',()=>requestAnimationFrame(f),{passive:true});f()}})();
+</script>
+</body></html>

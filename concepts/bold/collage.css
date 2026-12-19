@@ -1,0 +1,87 @@
+/* MME27 · Collage concept, shared styles for all 6 pages. Tokens and fonts come from base.css. */
+/* Kinetic marquee and parallax ideas adapted from cinematic-site-components (MIT, RoboNuggets), rebuilt in CSS + a few lines of JS */
+body{background:var(--paper)}
+main>section,main>div,.foot{overflow-x:clip}
+.sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.mut{color:#3b5068}
+
+/* top bar */
+.bar{position:relative;z-index:30;background:var(--paper)}
+.bar .logo{display:inline-flex}
+.bar nav a{color:var(--ink);padding:10px 2px}
+.bar nav a[aria-current=page]{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:8px;font-weight:700}
+.bar .right{display:flex;gap:10px;align-items:center}
+.bar .btn{background:var(--blue);color:#fff}
+.menu{display:none;font:700 15px Roboto;color:var(--ink);background:#fff;border:2px solid var(--ink);border-radius:999px;padding:10px 16px;min-height:44px;cursor:pointer}
+
+/* buttons */
+.btn.b{background:var(--blue);color:#fff}
+.btn.k{border:2px solid var(--ink);padding:12px 20px;color:var(--ink)}
+.btn.w{background:#fff;color:var(--ink)}
+.cta{margin-top:28px;display:flex;gap:10px;flex-wrap:wrap}
+
+/* collage pieces */
+.ph{position:absolute;overflow:hidden;box-shadow:0 18px 40px rgba(7,27,46,.22);background:#cfdbe6}
+.ph img{width:100%;height:100%;object-fit:cover}
+.tag{position:absolute;z-index:6;background:var(--yellow);color:var(--ink);padding:18px 22px 16px 34px;transform:rotate(7deg);font-family:'Clash Display';font-weight:700;line-height:1;clip-path:polygon(14px 0,100% 0,100% 100%,14px 100%,0 50%)}
+.tag small{display:block;font-family:Roboto;font-weight:500;font-size:14px;margin-bottom:6px}
+.tag b{font-size:clamp(28px,3vw,46px)}
+.tag.wt{background:#fff}
+.pin{background:#fff;color:var(--ink);padding:26px;box-shadow:0 10px 30px rgba(7,27,46,.14);position:relative}
+.tk{background:#fff;color:var(--ink);padding:28px 28px 24px;position:relative;
+ -webkit-mask:radial-gradient(circle 14px at 0 62%,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 14px at 100% 62%,#0000 98%,#000) right/51% 100% no-repeat;
+ mask:radial-gradient(circle 14px at 0 62%,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 14px at 100% 62%,#0000 98%,#000) right/51% 100% no-repeat}
+.tk .n{font-weight:700}.tk .s{font-size:15px;color:#3b5068}
+.tk .p{font-family:'Clash Display';font-weight:700;font-size:clamp(44px,4.4vw,72px);line-height:1;margin-top:34px;padding-top:22px;border-top:2px dashed #b9c7d4}
+.tk .p small{font-family:Roboto;font-size:15px;font-weight:500;color:#3b5068;margin-left:6px}
+.tk.y{background:var(--yellow)}.tk.y .s,.tk.y .p small{color:var(--ink)}.tk.y .p{border-color:rgba(7,27,46,.35)}
+.inl{display:inline-block;height:.82em;width:1.5em;object-fit:cover;border-radius:999px;vertical-align:-.08em;margin:0 .08em}
+
+/* page opener used on the 5 inner pages */
+.open{position:relative;padding:40px 3vw 80px}
+.open h1{font-size:clamp(56px,8.4vw,150px);position:relative;z-index:3}
+.open h1 em{font-style:normal;color:var(--blue)}
+.open .intro{max-width:46ch;font-size:19px;margin-top:26px;position:relative;z-index:3}
+
+/* bands of words */
+.band{position:relative;z-index:8;transform:rotate(-4deg);margin:-40px -5vw 0;background:var(--cyan);color:var(--ink);overflow:hidden;padding:14px 0}
+.band .run{display:flex;width:max-content;animation:run 26s linear infinite}
+.band span{font-family:'Clash Display';font-weight:700;font-size:clamp(36px,5vw,72px);padding-right:.5em;white-space:nowrap}
+.band2{transform:rotate(3deg);background:var(--ink);color:#fff;margin-top:-30px}
+.band2 .run{animation-direction:reverse}
+.band.still .run{animation:none}
+@keyframes run{to{transform:translateX(-50%)}}
+body.still .band .run{animation-play-state:paused}
+.pause{position:relative;z-index:9;display:block;margin:18px 3vw 0 auto;font:700 14px Roboto;background:none;border:2px solid var(--ink);border-radius:999px;padding:10px 16px;cursor:pointer;color:var(--ink)}
+
+/* section headings */
+.h2{font-size:clamp(48px,6vw,104px)}
+
+/* footer */
+.foot{background:var(--ink);color:#fff;padding:80px 3vw 56px;display:grid;grid-template-columns:1.4fr 1fr;gap:40px 3vw;align-items:end;margin-top:0}
+.foot a{text-decoration:none}
+.foot .big{font-family:'Clash Display';font-weight:700;font-size:clamp(36px,5vw,84px);line-height:1;display:block;letter-spacing:-.02em}
+.foot .big+.big{margin-top:10px}
+.foot ul{list-style:none;display:grid;gap:4px;font-size:17px}
+.foot ul a{display:inline-block;padding:8px 0;border-bottom:2px solid rgba(255,255,255,.35)}
+.foot ul a:hover{border-color:var(--yellow)}
+.foot .org{grid-column:1/-1;font-size:15px;color:#b9c7d4;border-top:1px solid rgba(255,255,255,.18);padding-top:22px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.foot .org a{color:#fff;margin-left:18px}
+
+@media (max-width:760px){
+ .bar{padding:12px 16px;gap:8px}
+ .bar .btn{padding:11px 14px;font-size:15px}
+ .menu{display:inline-flex;align-items:center}
+ .bar nav{display:none;position:absolute;left:12px;right:12px;top:100%;flex-direction:column;gap:0;background:#fff;box-shadow:0 18px 40px rgba(7,27,46,.22);padding:8px 18px;transform:rotate(-1deg)}
+ .bar nav.open{display:flex}
+ .bar nav a{padding:14px 0;font-size:19px;border-bottom:1px solid #d5dee7}
+ .bar nav a:last-child{border:0}
+ .open{padding:24px 20px 60px}
+ .open h1{font-size:15vw}
+ .open .intro{font-size:17px}
+ .band span{font-size:34px}
+ .foot{grid-template-columns:1fr;padding:60px 20px 40px}
+ .foot .big{font-size:clamp(26px,8vw,44px);overflow-wrap:anywhere}
+ .foot .org a{margin:0 14px 0 0}
+}
+@media (prefers-reduced-motion:reduce){.band .run{animation:none!important}.pause{display:none}}

@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta name="robots" content="noindex,nofollow"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Floorplan · MME27</title>
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="collage.css">
+<style>
+.open{padding-bottom:30px;display:grid;grid-template-columns:1.25fr 1fr;gap:3vw;align-items:end}
+.open h1{font-size:clamp(56px,6.6vw,120px)}
+.key{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:24px;font-size:15px;font-weight:500;list-style:none}
+.key li{display:flex;align-items:center;gap:8px}
+.key i{display:inline-block;width:22px;height:18px}
+.key .f{background:#fff;border:1px solid var(--ink)}.key .h{background:var(--yellow);border:2px dashed var(--ink)}.key .s{background:#D9E2EA}.key .p{background:var(--cyan);border:3px solid var(--ink)}
+/* plan */
+.plan{position:relative;padding:40px 3vw 120px;display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:3vw;align-items:start}
+.sheet{position:relative;background:#fff;box-shadow:0 18px 40px rgba(7,27,46,.18);transform:rotate(-1deg);padding:22px}
+.sheet .tag{right:-18px;top:-34px;padding:12px 18px 10px 28px;transform:rotate(5deg)}
+.sheet .tag b{font-size:22px}
+.map{position:relative;aspect-ratio:1/1;max-height:900px;margin:0 auto}
+.walk{position:absolute;background:rgba(14,99,170,.08)}
+.lbl{position:absolute;font-size:13px;font-weight:700;color:#3b5068;line-height:1.2}
+.st{position:absolute;font:700 11px Roboto;display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer;color:var(--ink);background:#fff;border:1px solid var(--ink);transition:background .15s var(--ease)}
+.st.sold{background:#D9E2EA;color:#3E4D5C;border-color:#D9E2EA;text-decoration:line-through;cursor:not-allowed}
+.st.hold{background:var(--yellow);border:2px dashed var(--ink);cursor:not-allowed}
+.st[aria-pressed=true]{background:var(--cyan);border:3px solid var(--ink)}
+.st.free:hover{background:#e3f2fb}
+.st[aria-pressed=true]:hover{background:var(--cyan)}
+.list{display:none}
+/* aside */
+.side{position:sticky;top:20px;display:grid;gap:40px}
+.pick{transform:rotate(2deg);padding:30px}
+.pick .id{font-family:'Clash Display';font-weight:700;font-size:64px;line-height:1}
+.pick .meta{margin-top:12px;font-size:16px}
+.pick .meta b{display:block}
+.pick .p{font-size:26px;margin-top:20px;padding-top:18px}
+.pick .btn{margin-top:18px}
+.pick .clear{display:block;margin-top:14px;background:none;border:0;font:700 15px Roboto;text-decoration:underline;color:var(--ink);cursor:pointer;padding:6px 0}
+.pick .fine{font-size:14px;color:#3b5068;margin-top:10px}
+.pick .empty h2{font-family:'Clash Display';font-weight:600;font-size:30px;line-height:1.05;margin-bottom:10px}
+.official{position:relative;transform:rotate(-3deg)}
+.official .ph{position:relative;aspect-ratio:1400/1658}
+.official figcaption{font-size:15px;margin-top:14px;transform:rotate(3deg)}
+/* talk */
+.talk{background:var(--blue);color:#fff;padding:110px 3vw;display:grid;grid-template-columns:1fr 1fr;gap:3vw;align-items:center}
+.talk p{font-size:18px;margin-top:20px;max-width:40ch}
+.talk .tk{transform:rotate(-3deg)}
+.talk .tk .p{font-size:clamp(34px,3.6vw,58px);margin-top:20px}
+.talk .tk .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+@media (max-width:1100px){.plan{grid-template-columns:1fr}.side{position:relative;top:0;grid-template-columns:1fr 1fr}}
+@media (max-width:760px){
+ .open{grid-template-columns:1fr;padding-bottom:10px}
+ .plan{padding:20px 20px 80px;display:block}
+ .sheet{display:none}
+ .list{display:block}
+ .area{margin-top:34px}
+ .area h2{font-family:'Clash Display';font-weight:700;font-size:30px;line-height:1}
+ .area p{font-size:15px;margin:6px 0 12px}
+ .area .grid{display:flex;flex-wrap:wrap;gap:8px}
+ .area .st{position:relative;width:68px;height:48px;font-size:14px}
+ .side{grid-template-columns:1fr;margin-top:50px}
+ .pick.has{position:fixed;left:10px;right:10px;bottom:10px;z-index:40;transform:none;padding:18px 20px;box-shadow:0 10px 40px rgba(7,27,46,.35);-webkit-mask:none;mask:none}
+ .pick.has .id{font-size:34px}
+ .pick.has .meta{margin-top:4px;font-size:14px}.pick.has .p{font-size:18px;margin-top:8px;padding-top:8px}
+ .pick.has .btn{margin-top:10px}.pick.has .fine{display:none}.pick.has .clear{margin-top:4px}
+ .official{width:84%;margin:0 auto}
+ .talk{grid-template-columns:1fr;padding:80px 20px}
+}
+</style></head>
+<body>
+<header class="bar"><a class="logo" href="collage.html"><img src="../brand/mme27-logo-compact-blue.svg" alt="MME27 Maldives Marine Expo, home"></a>
+<nav id="nav" aria-label="Main"><a href="collage-exhibit.html">Exhibit</a><a href="collage-floorplan.html" aria-current="page">Floorplan</a><a href="collage-sponsor.html">Sponsor</a><a href="collage-programme.html">Programme</a><a href="collage-contact.html">Contact</a></nav>
+<div class="right"><a class="btn" href="collage-floorplan.html">Book a stall</a><button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button></div></header>
+<main>
+<section class="open">
+ <div>
+ <h1 class="d">Choose your stall.</h1>
+ <p class="intro">The stalls line the walkways of Central Park, Hulhumalé. Pick a free stall, then message us about it.</p>
+ </div>
+ <ul class="key" aria-label="Key">
+  <li><i class="f"></i>Free</li><li><i class="h"></i>On hold</li><li><i class="s"></i>Sold</li><li><i class="p"></i>Your pick</li>
+ </ul>
+</section>
+
+<section class="plan" id="plan">
+ <h2 class="sr">Stall map</h2>
+ <div class="sheet">
+  <div class="tag"><small>Free and sold</small><b>Sample data</b></div>
+  <div class="map" id="map">
+   <div class="walk" style="left:27%;top:0;width:20%;height:40%"></div>
+   <div class="walk" style="left:46%;top:40%;width:54%;height:22%"></div>
+   <div class="walk" style="left:0;top:40%;width:47%;height:20%"></div>
+   <div class="walk" style="left:27%;top:60%;width:20%;height:40%"></div>
+   <span class="lbl" style="left:48%;top:1%">North exit<br>Semilis, Metro Mall</span>
+   <span class="lbl" style="left:2%;top:36%">Crossroads corners</span>
+   <span class="lbl" style="left:56%;top:49.5%">Boat and equipment display area</span>
+   <span class="lbl" style="right:0;top:63%;text-align:right">Main entrance<br>Amin Avenue</span>
+   <span class="lbl" style="left:48%;top:92%">South exit<br>Ferry terminal</span>
+  </div>
+ </div>
+ <div class="list" id="list"></div>
+ <aside class="side">
+  <div class="tk pick" id="pick" aria-live="polite"></div>
+  <figure class="official">
+   <div class="ph"><img src="../brand/media-kit-2026-photos/floorplan-official.jpg" alt="The organiser's official floorplan of Central Park, Hulhumalé"></div>
+   <figcaption class="mut">The official layout. It may still change, so check with the sales team.</figcaption>
+  </figure>
+ </aside>
+</section>
+
+<section class="talk">
+ <div><h2 class="d h2">Ready to book? Talk to us.</h2>
+ <p>The MME27 sales team handles stalls and sponsorship on one hotline. WhatsApp works too.</p></div>
+ <div class="tk"><div class="n">Hotline and WhatsApp</div><div class="p">+960 770 1090</div>
+  <div class="row"><a class="btn b" href="https://wa.me/9607701090">WhatsApp us</a><a class="btn k" href="tel:+9607701090">Call</a><a class="btn k" href="mailto:info@marineexpo.mv">Email</a><a class="btn k" href="https://linktr.ee/marineexpo">Book online</a></div></div>
+</section>
+</main>
+<footer class="foot">
+ <div><a class="big" href="tel:+9607701090">+960 770 1090</a><a class="big" href="mailto:info@marineexpo.mv">info@marineexpo.mv</a></div>
+ <ul><li><a href="https://wa.me/9607701090">WhatsApp +960 770 1090</a></li><li><a href="https://linktr.ee/marineexpo">linktr.ee/marineexpo</a></li><li><a href="collage-floorplan.html">Book a stall</a></li></ul>
+ <div class="org"><span>MME27 · 1–4 April 2027 · Central Park, Hulhumalé · by MEDIUM Events</span><span><a href="collage-exhibit.html">Exhibit</a><a href="collage-sponsor.html">Sponsor</a><a href="collage-programme.html">Programme</a><a href="collage-contact.html">Contact</a></span></div>
+</footer>
+<script>
+(()=>{
+const cats={S:{name:'S · bare space or booth',size:'3 × 3 m (9 m²)',price:'Bare space USD 1,400 · booth USD 1,700'},
+C:{name:'C · corner, bare space or booth',size:'3 × 3 m corner (9 m²)',price:'Bare space USD 1,700 · booth USD 1,900'},
+B:{name:'B · outdoor space',size:'5 × 5 m outdoor (25 m²)',price:'USD 1,850'},
+K:{name:'K · outdoor corner',size:'5 × 5 m outdoor corner (25 m²)',price:'USD 2,000'},
+D:{name:'D · south walkway',size:'3 × 3 m or 2 × 2 m',price:'Ask the sales team for the price'}};
+const areas=[{id:'N',name:'North walkway',where:'Towards Semilis, Metro Mall and the hospital'},
+{id:'E',name:'East walkway',where:'Outdoors, from the main entrance on Amin Avenue'},
+{id:'X',name:'Crossroads corners',where:'Outdoor corner plots where the walkways meet'},
+{id:'S',name:'South walkway',where:'Towards the ferry terminal'}];
+const A={};areas.forEach(a=>A[a.id]=a);
+const st=(p,i)=>{const c=p.charAt(i%p.length);return c==='s'?'sold':c==='h'?'hold':'free'};
+const out=[];let i,col,n=0;
+for(col=0;col<2;col++)for(i=0;i<7;i++){n++;const c=(i===0||i===6)?'C':'S';out.push({area:'N',cat:c,prefix:c,x:col?38.5:29,y:2+i*5.4,w:6.8,h:5,status:st('sfsfhsffssfsfs',n-1)})}
+n=0;for(col=0;col<2;col++)for(i=0;i<9;i++){n++;out.push({area:'E',cat:'B',prefix:'B',x:47.5+i*5.7,y:col?54.5:42,w:5.4,h:6.5,status:st('ssfsshsfssfsssfsss',n-1)})}
+n=0;for(col=0;col<2;col++)for(i=0;i<3;i++){n++;out.push({area:'X',cat:'K',prefix:'K',x:2+i*7.5,y:col?51.5:42.5,w:6.5,h:6.5,status:st('sfshss',n-1)})}
+n=0;for(col=0;col<2;col++)for(i=0;i<6;i++){n++;out.push({area:'S',cat:'D',prefix:'D',x:col?38.5:29,y:63+i*6,w:6.5,h:5,status:st('fsffsfhsffsf',n-1)})}
+const cnt={};out.forEach(o=>{cnt[o.prefix]=(cnt[o.prefix]||0)+1;const k=cnt[o.prefix];o.id=o.prefix+'-'+(k<10?'0':'')+k});
+const free={};out.forEach(o=>{if(o.status==='free')free[o.area]=(free[o.area]||0)+1});
+let sel=null;
+const mk=(o,onMap)=>{const b=document.createElement('button');b.type='button';b.className='st '+o.status;b.textContent=o.id;b.dataset.id=o.id;
+ b.setAttribute('aria-label','Stall '+o.id+', '+A[o.area].name+', '+(o.status==='hold'?'on hold':o.status));
+ if(o.status!=='free')b.disabled=true;else{b.setAttribute('aria-pressed','false');b.addEventListener('click',()=>pick(o.id))}
+ if(onMap)Object.assign(b.style,{left:o.x+'%',top:o.y+'%',width:o.w+'%',height:o.h+'%'});return b};
+const map=document.getElementById('map');out.forEach(o=>map.appendChild(mk(o,true)));
+const list=document.getElementById('list');
+areas.forEach(a=>{const mine=out.filter(o=>o.area===a.id),f=free[a.id]||0;const d=document.createElement('div');d.className='area';
+ d.innerHTML='<h2>'+a.name+'</h2><p class="mut">'+a.where+'. '+(f<=3?'Only '+f+' left.':f+' of '+mine.length+' free.')+'</p>';
+ const g=document.createElement('div');g.className='grid';mine.forEach(o=>g.appendChild(mk(o,false)));d.appendChild(g);list.appendChild(d)});
+const P=document.getElementById('pick');
+const render=()=>{
+ document.querySelectorAll('.st.free').forEach(b=>b.setAttribute('aria-pressed',b.dataset.id===sel?'true':'false'));
+ P.classList.toggle('has',!!sel);
+ if(!sel){P.innerHTML='<div class="empty"><h2>No stall picked yet</h2><p>Pick a white stall. Sold stalls can\'t be picked. For an on-hold stall, ask us to add you to its waiting list.</p><p class="fine">Which stalls are free is sample data until the live list is connected.</p></div>';return}
+ const o=out.find(x=>x.id===sel),a=A[o.area],c=cats[o.cat],f=free[o.area]||0;
+ const wa='https://wa.me/9607701090?text='+encodeURIComponent('Hi, I would like to ask about stall '+o.id+' ('+a.name+') at MME27.');
+ P.innerHTML='<div class="n">Stall picked · free</div><div class="id">'+o.id+'</div><div class="meta"><b>'+a.name+'</b>'+c.name+' · '+c.size+'<br>'+(f<=3?'Only '+f+' left on the '+a.name.toLowerCase():f+' free on the '+a.name.toLowerCase())+'</div><div class="p">'+c.price+'</div><a class="btn b wa" href="'+wa+'">Ask about '+o.id+' on WhatsApp</a><p class="fine">Opens WhatsApp with the stall number filled in. Prices exclude GST.</p><button class="clear" type="button">Clear and pick another</button>';
+ P.querySelector('.clear').addEventListener('click',()=>{const id=sel;sel=null;render();const b=document.querySelector('.st[data-id="'+id+'"]:not([hidden])');const vis=[...document.querySelectorAll('.st[data-id="'+id+'"]')].find(x=>x.offsetParent);vis&&vis.focus()})};
+const pick=id=>{sel=id;render()};
+render();
+})();
+</script>
+<script>
+(()=>{const b=document.querySelector('.menu'),n=document.getElementById('nav');
+const set=o=>{b.setAttribute('aria-expanded',o);n.classList.toggle('open',o);b.textContent=o?'Close':'Menu'};
+b.addEventListener('click',()=>set(b.getAttribute('aria-expanded')!=='true'));
+addEventListener('keydown',e=>{if(e.key==='Escape'&&b.getAttribute('aria-expanded')==='true'){set(false);b.focus()}});
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches&&innerWidth>760){
+ const els=[...document.querySelectorAll('[data-sp]')].map(el=>({el,sp:+el.dataset.sp,base:getComputedStyle(el).transform}));
+ const f=()=>{const y=scrollY;els.forEach(o=>{o.el.style.transform=`translate3d(0,${y*o.sp}px,0) ${o.base==='none'?'':o.base}`})};
+ addEventListener('scroll',()=>requestAnimationFrame(f),{passive:true});f()}})();
+</script>
+</body></html>

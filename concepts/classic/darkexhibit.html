@@ -158,9 +158,12 @@ a:focus-visible,button:focus-visible{outline:3px solid #FFFFFF;outline-offset:2p
       </div>
       <div>
         <p style="margin: 0 0 14px; font-size: 17px; font-weight: 700">130+ brands have exhibited at MME</p>
-        <div style="background: #FFFFFF; border-radius: 12px; padding: clamp(12px, 2vw, 24px)">
-          <img src="logo-wall.jpg" alt="Logos of brands that have exhibited at MME, including Yamaha, Mercury, Honda Marine, Suzuki Marine, Garmin, PADI and Raymarine" style="width: 100%; height: auto; display: block">
+        <div class="mx-marquee {{ marqueeClass }}" style="background: #FFFFFF; border-radius: 12px; padding: 16px 0; overflow: hidden; display: flex; flex-direction: column; gap: 10px">
+          <div class="mx-track" style="display: flex; width: max-content"><img src="logo-strip-a.jpg" alt="Logos of brands that have exhibited at MME, including Yamaha, Mercury, Honda Marine, Suzuki Marine, Garmin and Raymarine" style="height: 60px; width: auto; display: block"><img src="logo-strip-a.jpg" alt="" aria-hidden="true" style="height: 60px; width: auto; display: block"></div>
+          <div class="mx-track mx-track-rev" style="display: flex; width: max-content"><img src="logo-strip-b.jpg" alt="More exhibitor logos, including PADI, Suunto, Mobil and Kohler" style="height: 60px; width: auto; display: block"><img src="logo-strip-b.jpg" alt="" aria-hidden="true" style="height: 60px; width: auto; display: block"></div>
+          <img class="mx-still" src="logo-wall.jpg" alt="Logos of brands that have exhibited at MME" style="width: 100%; height: auto; padding: 0 16px; box-sizing: border-box">
         </div>
+        <button type="button" class="mx-marqbtn" aria-pressed="{{ marqueePaused }}" onClick="{{ toggleMarquee }}" style="margin-top: 10px; min-height: 44px; padding: 0 4px; background: none; border: 0; color: #FFFFFF; font: 700 15px/1.3 Roboto, sans-serif; text-decoration: underline; text-underline-offset: 3px; cursor: pointer">{{ marqueeLabel }}</button>
       </div>
     </div>
   </div>

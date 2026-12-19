@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta name="robots" content="noindex,nofollow"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Floorplan · MME27</title>
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="story.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+ <a class="logo" href="story.html"><img src="../brand/mme27-logo-compact-white.svg" alt="MME27 Maldives Marine Expo, home"></a>
+ <nav id="nav" aria-label="Main"><a class="home" href="story.html">Home</a><a href="story-exhibit.html">Exhibit</a><a href="story-floorplan.html" aria-current="page">Floorplan</a><a href="story-sponsor.html">Sponsor</a><a href="story-programme.html">Programme</a><a href="story-contact.html">Contact</a></nav>
+ <button class="mbtn" type="button" aria-expanded="false" aria-controls="nav"><i></i><span>Menu</span></button>
+ <a class="btn" href="story-floorplan.html">Book a stall</a>
+</header>
+<main id="main" class="pg">
+<section class="phero short">
+ <div class="tx">
+  <p class="kick">Floorplan · Central Park, Hulhumalé</p>
+  <h1 class="d">Choose your stall</h1>
+  <p class="sub">The stalls line the walkways of Central Park. Pick a free stall, then send it to us on WhatsApp. <b>Which stalls are free is a sample until the live list is connected.</b></p>
+ </div>
+ <div class="ph"><img src="../brand/media-kit-2026-photos/p-004-001.jpg" alt="Visitors at stalls along a walkway at MME 2026"></div>
+</section>
+
+<section class="fp" id="plan" aria-label="Stall map">
+ <div class="chips" role="group" aria-label="Show an area" id="chips"></div>
+ <div class="legend" aria-label="Key"><span><i class="lf"></i>Free</span><span><i class="lh"></i>On hold</span><span><i class="ls"></i>Sold</span><span>Sample data</span></div>
+ <div>
+  <div class="plan anim" id="map" role="group" aria-label="Map of Central Park, Hulhumalé, with stalls you can pick">
+   <div class="walk v"></div><div class="walk h"></div>
+   <p class="lb" style="left:49%;top:1.5%"><b>NORTH EXIT</b>Semilis, Metro Mall</p>
+   <p class="lb mut" style="left:2%;top:34%"><b>CROSSROADS</b>Outdoor corners</p>
+   <p class="lb mut" style="left:48%;top:49.4%">Boat and equipment display</p>
+   <p class="lb" style="right:2%;top:64%;text-align:right"><b>MAIN ENTRANCE</b>Amin Avenue</p>
+   <p class="lb" style="left:49%;bottom:1.5%"><b>SOUTH EXIT</b>Ferry terminal</p>
+  </div>
+  <div class="plist" id="list"></div>
+ </div>
+ <aside class="pick" id="pick" aria-live="polite">
+  <div class="none" id="none"><p class="ar">No stall picked yet</p><p>Pick a white stall. Sold stalls can't be picked. For a stall on hold, ask us to add you to its waiting list.</p></div>
+  <div id="has" hidden><div class="id" id="pid"></div><p class="ar" id="par"></p><p id="pcat"></p><p id="pleft"></p><p class="pr" id="ppr"></p>
+   <a class="btn y" id="pwa" href="https://wa.me/9607701090">Ask on WhatsApp</a><button class="clr" type="button" id="pclr">Clear and pick another</button></div>
+  <div class="keyp"><span><b>S</b> 3 × 3 m · bare 1,400 · booth 1,700</span><span><b>C</b> corner · bare 1,700 · booth 1,900</span><span><b>B</b> 5 × 5 m outdoor · 1,850</span><span><b>K</b> outdoor corner · 2,000</span><span><b>D</b> south walkway · ask for price</span><span>USD, plus GST</span></div>
+ </aside>
+</section>
+
+<section class="official" aria-labelledby="ol">
+ <div><h2 class="d" id="ol">The official layout</h2>
+  <p>North walkway to Semilis and Metro Mall, east walkway to the main entrance on Amin Avenue with the boat and equipment display area, south walkway to the ferry terminal. The layout may still change, so check with the sales team.</p>
+  <div class="acts"><a class="btn bl" href="https://wa.me/9607701090">WhatsApp the sales team</a></div></div>
+ <img src="../brand/media-kit-2026-photos/floorplan-official.jpg" alt="Official MME27 floorplan of Central Park, Hulhumalé: stalls along the north, east and south walkways">
+</section>
+</main>
+<footer class="foot">
+ <div class="ft">
+  <a href="story.html"><img src="../brand/mme27-logo-white.svg" alt="Maldives Marine Expo 2027, 1 to 4 April 2027, Central Park, Hulhumalé"></a>
+  <nav aria-label="Footer"><a href="story.html">Home</a><a href="story-exhibit.html">Exhibit</a><a href="story-floorplan.html">Floorplan</a><a href="story-sponsor.html">Sponsor</a><a href="story-programme.html">Programme</a><a href="story-contact.html">Contact</a></nav>
+  <ul>
+   <li><span>Hotline</span><a href="tel:+9607701090">+960 770 1090</a></li>
+   <li><span>WhatsApp</span><a href="https://wa.me/9607701090">+960 770 1090</a></li>
+   <li><span>Email</span><a href="mailto:info@marineexpo.mv">info@marineexpo.mv</a></li>
+   <li><span>Book online</span><a href="https://linktr.ee/marineexpo">linktr.ee/marineexpo</a></li>
+  </ul>
+ </div>
+ <p class="fs">Official event of Boating.mv and NBAM. Organised by MEDIUM Events. Photos from MME 2026.</p>
+</footer>
+<script>
+(()=>{const b=document.querySelector('.mbtn'),n=document.getElementById('nav'),t=b.querySelector('span');
+ const set=o=>{b.setAttribute('aria-expanded',o);n.classList.toggle('open',o);t.textContent=o?'Close':'Menu'};
+ b.addEventListener('click',()=>set(b.getAttribute('aria-expanded')!=='true'));
+ addEventListener('keydown',e=>{if(e.key==='Escape'&&n.classList.contains('open')){set(false);b.focus()}});
+ n.addEventListener('click',e=>{if(e.target.closest('a'))set(false)});
+})();
+</script>
+<script>
+const AREAS={N:{name:'North walkway',where:'Towards Semilis, Metro Mall and the hospital'},E:{name:'East walkway',where:'Outdoors, from the main entrance on Amin Avenue'},X:{name:'Crossroads corners',where:'Outdoor corner plots where the walkways meet'},S:{name:'South walkway',where:'Towards the ferry terminal'}};
+const CATS={S:{name:'S · bare space or booth',size:'3 × 3 m',price:'Bare space USD 1,400 · booth USD 1,700'},C:{name:'C · corner, bare space or booth',size:'3 × 3 m corner',price:'Bare space USD 1,700 · booth USD 1,900'},B:{name:'B · outdoor space',size:'5 × 5 m outdoor',price:'USD 1,850'},K:{name:'K · outdoor corner',size:'5 × 5 m outdoor corner',price:'USD 2,000'},D:{name:'D · south walkway',size:'3 × 3 m or 2 × 2 m',price:'Ask the sales team for the price'}};
+function layout(){const out=[],st=(p,i)=>{const c=p.charAt(i%p.length);return c==='s'?'sold':c==='h'?'hold':'free'};let i,col,n=0;
+ for(col=0;col<2;col++)for(i=0;i<7;i++){n++;const c=(i===0||i===6)?'C':'S';out.push({area:'N',cat:c,x:col?38.5:29,y:2+i*5.4,w:6.8,h:5,status:st('sfsfhsffssfsfs',n-1)})}
+ n=0;for(col=0;col<2;col++)for(i=0;i<9;i++){n++;out.push({area:'E',cat:'B',x:47.5+i*5.7,y:col?54.5:42,w:5.4,h:6.5,status:st('ssfsshsfssfsssfsss',n-1)})}
+ n=0;for(col=0;col<2;col++)for(i=0;i<3;i++){n++;out.push({area:'X',cat:'K',x:2+i*7.5,y:col?51.5:42.5,w:6.5,h:6.5,status:st('sfshss',n-1)})}
+ n=0;for(col=0;col<2;col++)for(i=0;i<6;i++){n++;out.push({area:'S',cat:'D',x:col?38.5:29,y:63+i*6,w:6.5,h:5,status:st('fsffsfhsffsf',n-1)})}
+ const k={};out.forEach(o=>{k[o.cat]=(k[o.cat]||0)+1;o.num=String(k[o.cat]).padStart(2,'0');o.id=o.cat+'-'+o.num});return out}
+const pos=(el,o)=>{el.style.left=o.x+'%';el.style.top=o.y+'%';el.style.width=o.w+'%';el.style.height=(o.h*820/900)+'%'};
+
+const stalls=layout(),map=document.getElementById('map'),list=document.getElementById('list'),chips=document.getElementById('chips');
+let area='all',sel=null;const btns={};
+const freeBy={};stalls.forEach(o=>{if(o.status==='free')freeBy[o.area]=(freeBy[o.area]||0)+1});
+function mk(o,where){const b=document.createElement('button');b.type='button';b.className='stl'+(o.status==='hold'?' hold':'');b.textContent=o.id;b.dataset.id=o.id;
+ b.disabled=o.status!=='free';b.setAttribute('aria-label','Stall '+o.id+', '+AREAS[o.area].name+', '+(o.status==='hold'?'on hold':o.status==='sold'?'sold':'free'));
+ if(o.status==='free')b.setAttribute('aria-pressed','false');b.addEventListener('click',()=>pick(o.id));(btns[o.id]=btns[o.id]||[]).push(b);return b}
+stalls.forEach((o,i)=>{const b=mk(o,'map');pos(b,o);b.style.animationDelay=(i*14)+'ms';map.appendChild(b)});
+Object.keys(AREAS).forEach(a=>{const mine=stalls.filter(o=>o.area===a),f=freeBy[a]||0,w=document.createElement('div');w.dataset.area=a;
+ w.innerHTML='<h3>'+AREAS[a].name+'<small>'+(f<=3?'Only '+f+' left':f+' of '+mine.length+' free')+'</small></h3><p class="wh">'+AREAS[a].where+'</p>';
+ const g=document.createElement('div');g.className='gr';mine.forEach(o=>g.appendChild(mk(o,'list')));w.appendChild(g);list.appendChild(w)});
+[['all','All areas']].concat(Object.keys(AREAS).map(a=>[a,AREAS[a].name])).forEach(([id,l])=>{const b=document.createElement('button');b.type='button';b.textContent=l;b.dataset.a=id;b.addEventListener('click',()=>setArea(id));chips.appendChild(b)});
+function setArea(a){area=a;chips.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.a===a));
+ map.querySelectorAll('.stl').forEach(b=>b.classList.toggle('dim',a!=='all'&&stalls.find(o=>o.id===b.dataset.id).area!==a));
+ list.querySelectorAll('[data-area]').forEach(w=>w.hidden=a!=='all'&&w.dataset.area!==a)}
+function pick(id){sel=id;const o=stalls.find(s=>s.id===id),A=AREAS[o.area],C=CATS[o.cat],f=freeBy[o.area]||0;
+ Object.values(btns).flat().forEach(b=>{if(!b.disabled)b.setAttribute('aria-pressed',b.dataset.id===id)});
+ document.getElementById('none').hidden=true;document.getElementById('has').hidden=false;document.getElementById('pick').classList.add('has');
+ document.getElementById('pid').textContent=id;document.getElementById('par').textContent=A.name;
+ document.getElementById('pcat').textContent=C.name+' · '+C.size;
+ document.getElementById('pleft').textContent=(f<=3?'Only '+f+' left on the ':f+' free on the ')+A.name.toLowerCase()+' (sample)';
+ document.getElementById('ppr').textContent=C.price;
+ const wa=document.getElementById('pwa');wa.textContent='Ask about '+id+' on WhatsApp';
+ wa.href='https://wa.me/9607701090?text='+encodeURIComponent('Hi, I would like to ask about stall '+id+' ('+A.name+') at MME27.')}
+document.getElementById('pclr').addEventListener('click',()=>{const id=sel;sel=null;document.getElementById('none').hidden=false;document.getElementById('has').hidden=true;document.getElementById('pick').classList.remove('has');
+ Object.values(btns).flat().forEach(b=>{if(!b.disabled)b.setAttribute('aria-pressed','false')});const b=(btns[id]||[]).find(x=>x.offsetParent);if(b)b.focus()});
+const h=location.hash.slice(1);setArea(AREAS[h]?h:'all');if(/^[SCBKD]-\d\d$/.test(h)&&stalls.some(o=>o.id===h&&o.status==='free'))pick(h);
+</script>
+</body></html>

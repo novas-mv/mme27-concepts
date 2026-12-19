@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta name="robots" content="noindex,nofollow"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Programme · MME27</title>
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="collage.css">
+<style>
+.open{min-height:640px}
+.open .txt{width:52vw}
+.p1{left:58vw;top:20px;width:34vw;height:380px;transform:rotate(-3deg);z-index:2}
+.pt{left:72vw;top:360px;transform:rotate(5deg)}
+.pt2{left:54vw;top:420px;transform:rotate(-4deg)}
+/* days, staggered pinned sheets */
+.days{position:relative;padding:40px 3vw 140px;display:grid;grid-template-columns:repeat(12,1fr);gap:0 2vw;align-items:start}
+.day h2{font-size:clamp(64px,6vw,104px)}
+.day h2 small{display:block;font-family:Roboto;font-weight:700;font-size:15px;letter-spacing:.1em;color:var(--blue);margin-bottom:8px}
+.day ul{list-style:none;margin-top:10px}
+.day li{display:grid;grid-template-columns:86px 1fr;gap:10px;padding:12px 0;border-top:1px solid #d5dee7;font-size:17px}
+.day li b{font-family:'Clash Display';font-weight:600;font-size:21px;line-height:1.1}
+.d1{grid-column:1/5;transform:rotate(-2deg)}
+.d2{grid-column:5/9;margin-top:110px;transform:rotate(1.5deg);z-index:2}
+.d3{grid-column:9/13;margin-top:30px;transform:rotate(-1deg)}
+.d4{grid-column:3/7;margin-top:-20px;transform:rotate(2deg)}
+.dph{position:relative;grid-column:7/11;height:300px;margin:40px 0 0 -2vw;transform:rotate(-4deg)}
+.days .tag{white-space:nowrap;position:relative;grid-column:11/13;align-self:center;justify-self:start;transform:rotate(8deg);margin-top:40px}
+.days .fine{grid-column:1/7;margin-top:40px;font-size:16px;max-width:52ch}
+/* what's on as sentences with photos */
+.on{background:var(--ink);color:#fff;padding:120px 3vw}
+.on h2{margin-bottom:50px}
+.on li{list-style:none;padding:30px 0;border-top:1px solid rgba(255,255,255,.22);display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:3vw;align-items:end}
+.on li p{font-family:'Clash Display';font-weight:700;font-size:clamp(34px,4.6vw,80px);line-height:1.04;letter-spacing:-.02em}
+.on li:nth-child(even) p{text-align:right}
+.on li span{font-size:17px;color:#d5dee7;max-width:36ch}
+.on em{font-style:normal;color:var(--cyan)}
+/* getting there */
+.there{position:relative;padding:130px 3vw 150px;display:grid;grid-template-columns:1fr 1fr;gap:4vw;align-items:center}
+.there p{font-size:19px;margin-top:22px;max-width:40ch}
+.there .pin{transform:rotate(3deg);padding:14px}
+.there .pin img{aspect-ratio:4/3;object-fit:cover;object-position:50% 40%;width:100%}
+.there .tag{left:-30px;bottom:-30px;transform:rotate(-6deg)}
+.there a.more{display:inline-block;margin-top:20px;font-weight:700}
+@media (max-width:760px){
+ .open{min-height:0;display:flex;flex-direction:column}
+ .open .txt{width:auto}
+ .open .ph,.open .tag{position:relative;left:auto;top:auto}
+ .p1{width:auto;height:240px;margin-top:40px}
+ .pt{align-self:flex-end;margin-top:-40px}.pt2{display:none}
+ .days{display:flex;flex-direction:column;gap:22px;padding:30px 20px 80px}
+ .day{margin:0!important;width:100%}
+ .dph{margin:0;height:220px;width:100%}
+ .days .tag{margin:0}
+ .on{padding:80px 20px}
+ .on li{grid-template-columns:1fr;gap:10px}
+ .on li:nth-child(even) p{text-align:left}
+ .there{grid-template-columns:1fr;padding:80px 20px 100px}
+ .there .tag{left:-6px}
+}
+</style></head>
+<body>
+<header class="bar"><a class="logo" href="collage.html"><img src="../brand/mme27-logo-compact-blue.svg" alt="MME27 Maldives Marine Expo, home"></a>
+<nav id="nav" aria-label="Main"><a href="collage-exhibit.html">Exhibit</a><a href="collage-floorplan.html">Floorplan</a><a href="collage-sponsor.html">Sponsor</a><a href="collage-programme.html" aria-current="page">Programme</a><a href="collage-contact.html">Contact</a></nav>
+<div class="right"><a class="btn" href="collage-floorplan.html">Book a stall</a><button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button></div></header>
+<main>
+<section class="open">
+ <div class="txt">
+ <h1 class="d">Four days, four evenings.</h1>
+ <p class="intro">The stage runs every evening until 22:00, alongside the stalls. Discover dives on 2 and 4 April need a sign-up. Details go out on MME's social channels.</p>
+ </div>
+ <div class="ph p1" data-sp="-.06"><img src="../brand/media-kit-2026-photos/p-006-014.jpg" alt="The stage at MME 2026"></div>
+ <div class="tag pt" data-sp="-.14"><small>Stage every evening</small><b>Until 22:00</b></div>
+ <div class="tag wt pt2" data-sp=".08"><small>MME27</small><b>1–4 April</b></div>
+</section>
+
+<section class="days" aria-label="The four days">
+ <div class="pin day d1"><h2 class="d"><small>THURSDAY 1 APRIL</small>01</h2><ul><li><b>16:00</b>Grand opening</li><li><b>17:00</b>Press tour</li><li><b>20:30</b>Panel discussion</li><li><b>21:00</b>Entertainment</li></ul></div>
+ <div class="pin day d2"><h2 class="d"><small>FRIDAY 2 APRIL</small>02</h2><ul><li><b>09:00</b>Discover dive session</li><li><b>16:30</b>Keynotes and kids evening</li><li><b>20:30</b>Captains' networking</li><li><b>21:00</b>Entertainment</li></ul></div>
+ <div class="pin day d3"><h2 class="d"><small>SATURDAY 3 APRIL</small>03</h2><ul><li><b>16:30</b>Panel discussion</li><li><b>20:30</b>Kids evening</li><li><b>21:00</b>Entertainment</li></ul></div>
+ <div class="pin day d4"><h2 class="d"><small>SUNDAY 4 APRIL</small>04</h2><ul><li><b>09:00</b>Discover dive session</li><li><b>16:30</b>Keynotes</li><li><b>21:00</b>Entertainment</li><li><b>21:30</b>Closing ceremony</li></ul></div>
+ <div class="ph dph" data-sp=".04"><img src="../brand/media-kit-2026-photos/p-004-005.jpg" alt="Visitors at a dive stall at MME 2026"></div>
+ <div class="tag" data-sp="-.05"><small>Discover dives</small><b>2 and 4 April</b></div>
+</section>
+
+<section class="on">
+ <h2 class="d h2">What's on</h2>
+ <ul>
+  <li><p>Boats <img class="inl" src="../brand/media-kit-2026-photos/p-006-011.jpg" alt=""> engines and gear on the <em>east walkway.</em></p><span>The boat and equipment display runs from the main entrance on Amin Avenue.</span></li>
+  <li><p>Launches, keynotes, panels <img class="inl" src="../brand/media-kit-2026-photos/p-006-014.jpg" alt=""> on <em>the stage.</em></p><span>48+ stage activities in 2026, with entertainment every evening.</span></li>
+  <li><p>A discovery dive <img class="inl" src="../brand/media-kit-2026-photos/p-004-005.jpg" alt=""> on <em>2 or 4 April.</em></p><span>Sign up first. Terms apply; details on MME's social channels.</span></li>
+  <li><p>Captains <img class="inl" src="../brand/media-kit-2026-photos/p-004-002.jpg" alt=""> meet on <em>2 April.</em></p><span>A networking evening for accredited captains of the Maldives. Plus lucky draws and show offers.</span></li>
+ </ul>
+</section>
+
+<section class="there">
+ <div><h2 class="d h2">Getting there</h2>
+ <p>Central Park, Hulhumalé. The main entrance is on Amin Avenue, and the south walkway leads to the ferry terminal. Entry and ticket details are still to be confirmed.</p>
+ <a class="more" href="collage-floorplan.html">See the site plan</a></div>
+ <div class="pin" data-sp="-.04"><img src="../brand/media-kit-2026-photos/floorplan-official.jpg" alt="The official site plan of Central Park, Hulhumalé"><div class="tag wt"><small>Central Park</small><b>Hulhumalé</b></div></div>
+</section>
+</main>
+<footer class="foot">
+ <div><a class="big" href="tel:+9607701090">+960 770 1090</a><a class="big" href="mailto:info@marineexpo.mv">info@marineexpo.mv</a></div>
+ <ul><li><a href="https://wa.me/9607701090">WhatsApp +960 770 1090</a></li><li><a href="https://linktr.ee/marineexpo">linktr.ee/marineexpo</a></li><li><a href="collage-floorplan.html">Book a stall</a></li></ul>
+ <div class="org"><span>MME27 · 1–4 April 2027 · Central Park, Hulhumalé · by MEDIUM Events</span><span><a href="collage-exhibit.html">Exhibit</a><a href="collage-sponsor.html">Sponsor</a><a href="collage-programme.html">Programme</a><a href="collage-contact.html">Contact</a></span></div>
+</footer>
+<script>
+(()=>{const b=document.querySelector('.menu'),n=document.getElementById('nav');
+const set=o=>{b.setAttribute('aria-expanded',o);n.classList.toggle('open',o);b.textContent=o?'Close':'Menu'};
+b.addEventListener('click',()=>set(b.getAttribute('aria-expanded')!=='true'));
+addEventListener('keydown',e=>{if(e.key==='Escape'&&b.getAttribute('aria-expanded')==='true'){set(false);b.focus()}});
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches&&innerWidth>760){
+ const els=[...document.querySelectorAll('[data-sp]')].map(el=>({el,sp:+el.dataset.sp,base:getComputedStyle(el).transform}));
+ const f=()=>{const y=scrollY;els.forEach(o=>{o.el.style.transform=`translate3d(0,${y*o.sp}px,0) ${o.base==='none'?'':o.base}`})};
+ addEventListener('scroll',()=>requestAnimationFrame(f),{passive:true});f()}})();
+</script>
+</body></html>

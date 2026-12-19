@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta name="robots" content="noindex,nofollow"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MME27 · Bold C: Harbour board</title>
+<link rel="stylesheet" href="base.css">
+<style>
+body{background:var(--ink);color:#fff}
+.bar .btn{background:var(--yellow);color:var(--ink)}
+.wrap{padding:0 clamp(20px,3vw,48px)}
+/* split-flap tiles */
+.flap{display:flex;gap:clamp(3px,.4vw,6px)}
+.flap span{position:relative;display:grid;place-items:center;width:1.05em;height:1.3em;background:#10314f;border-radius:.08em;font-family:'Clash Display';font-weight:600;line-height:1;transform-origin:50% 50%;animation:flip .6s var(--ease) both}
+.flap span::after{content:"";position:absolute;left:0;right:0;top:50%;height:2px;background:var(--ink)}
+.flap span.sp{background:none}
+.flap span.sp::after{display:none}
+@keyframes flip{0%{transform:rotateX(90deg);opacity:0}100%{transform:none}}
+.top{display:grid;grid-template-columns:auto 1fr;gap:clamp(24px,4vw,64px);align-items:end;padding-top:28px;padding-bottom:40px}
+.big{font-size:clamp(54px,9.2vw,148px)}
+.big + .cap,.cap{font-weight:500;font-size:16px;margin-top:14px;color:#cfe2f3}
+.cap b{color:#fff}
+.side h1{font-size:clamp(40px,4.6vw,76px)}
+.side p{margin-top:18px;font-size:19px;max-width:34ch}
+.side .acts{margin-top:24px;display:flex;gap:12px;flex-wrap:wrap}
+.btn.c{background:var(--cyan);color:var(--ink)}
+.btn.o{border:2px solid #fff;padding:12px 20px}
+/* the board */
+table{width:100%;border-collapse:collapse;margin-top:8px}
+caption{text-align:left;font-family:'Clash Display';font-weight:600;font-size:15px;letter-spacing:.12em;color:#8fb3d3;padding:0 0 10px}
+th{text-align:left;font-weight:500;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:#8fb3d3;padding:10px 12px;border-bottom:2px solid #1d4468}
+td{padding:16px 12px;border-bottom:1px solid #1d4468;font-size:clamp(17px,1.6vw,24px);font-family:'Clash Display';font-weight:600;vertical-align:middle}
+td.t{font-family:Roboto;font-weight:400;font-size:16px;color:#cfe2f3}
+tr{transition:background .15s}
+tbody tr:hover{background:#0d2a47}
+.st{display:inline-block;font-family:Roboto;font-weight:700;font-size:13px;letter-spacing:.08em;padding:6px 10px;border-radius:6px;background:var(--cyan);color:var(--ink)}
+.st.y{background:var(--yellow)}
+.st.w{background:#fff}
+td a{color:#fff;font-family:Roboto;font-weight:700;font-size:15px}
+.boards{display:grid;grid-template-columns:3fr 2fr;gap:clamp(24px,4vw,64px);padding-bottom:80px}
+.ph{display:grid;grid-template-columns:1.3fr 1fr;grid-template-rows:1fr 1fr;gap:6px;height:clamp(360px,44vw,640px)}
+.ph img{width:100%;height:100%;object-fit:cover}
+.ph img:first-child{grid-row:1/3}
+.lite{background:var(--paper);color:var(--ink);padding:clamp(56px,7vw,100px) clamp(20px,3vw,48px) 64px}
+.lite h2{font-size:clamp(40px,5vw,80px);max-width:16ch}
+.lite p{margin-top:16px;font-size:19px;max-width:52ch}
+@media (max-width:900px){
+ .top,.boards{grid-template-columns:1fr}
+ .big{font-size:clamp(40px,13vw,80px)}
+ th.h,td.h{display:none}
+ td{padding:14px 6px}
+}
+</style></head>
+<body>
+<header class="bar"><img src="../brand/mme27-logo-compact-white.svg" alt="MME27 Maldives Marine Expo">
+<nav><a href="#">Exhibit</a><a href="#">Floorplan</a><a href="#">Sponsor</a><a href="#">Programme</a><a href="#">Contact</a></nav>
+<a class="btn" href="#">Book a stall</a></header>
+
+<section class="wrap top">
+ <div>
+  <div class="flap big" id="days" aria-label="Days until the show"></div>
+  <p class="cap"><b>days to go.</b> Doors open Thursday 1 April 2027, 16:00.</p>
+ </div>
+ <div class="side">
+  <h1 class="d">Maldives Marine Expo 2027</h1>
+  <p>Four days of boats, engines, dive gear and resort brands on the walkways of Central Park, Hulhumalé.</p>
+  <div class="acts"><a class="btn c" href="#">Book a stall</a><a class="btn o" href="#">Plan your visit</a></div>
+ </div>
+</section>
+
+<section class="wrap boards">
+ <table>
+  <caption>STALLS · USD, PLUS GST</caption>
+  <thead><tr><th>Type</th><th class="h">Size</th><th>From</th><th>Status</th><th class="h"></th></tr></thead>
+  <tbody>
+   <tr><td>Bare space</td><td class="t h">3 × 3 m</td><td>1,400</td><td><span class="st">OPEN</span></td><td class="h"><a href="#">Pick</a></td></tr>
+   <tr><td>Booth</td><td class="t h">3 × 3 m, fitted</td><td>1,700</td><td><span class="st">OPEN</span></td><td class="h"><a href="#">Pick</a></td></tr>
+   <tr><td>Outdoor</td><td class="t h">5 × 5 m</td><td>1,850</td><td><span class="st y">FEW LEFT</span></td><td class="h"><a href="#">Pick</a></td></tr>
+   <tr><td>Premium sponsor</td><td class="t h">18 or 25 m²</td><td>4,950</td><td><span class="st y">12 TITLES</span></td><td class="h"><a href="#">See</a></td></tr>
+   <tr><td>Extras order</td><td class="t h">Backdrops, floors</td><td id="xd">5 JAN</td><td><span class="st w">THEN +18%</span></td><td class="h"><a href="#">Order</a></td></tr>
+  </tbody>
+ </table>
+ <table>
+  <caption>PROGRAMME</caption>
+  <thead><tr><th>When</th><th>What</th></tr></thead>
+  <tbody>
+   <tr><td>THU 16:00</td><td class="t">Grand opening</td></tr>
+   <tr><td>FRI 09:00</td><td class="t">Discover dives</td></tr>
+   <tr><td>FRI 20:30</td><td class="t">Captains' networking</td></tr>
+   <tr><td>SUN 09:00</td><td class="t">Discover dives</td></tr>
+   <tr><td>NIGHTLY</td><td class="t">Stage and shows until 22:00</td></tr>
+   <tr><td>SUN 21:30</td><td class="t">Closing ceremony</td></tr>
+  </tbody>
+ </table>
+</section>
+
+<section class="lite">
+ <h2 class="d">6,900 people came through in 2026.</h2>
+ <p>Resort and hotel brands, dive schools, boat builders, liveaboard operators, the pole and line fishing community and private boat owners. 175 stalls. 82% of exhibitors were happy they came.</p>
+</section>
+<div class="ph"><img src="../brand/media-kit-2026-photos/hero-2026.jpg" alt="Visitors look at engines at MME 2026"><img src="../brand/media-kit-2026-photos/p-004-002.jpg" alt="A stall at MME 2026"><img src="../brand/media-kit-2026-photos/p-004-007.jpg" alt="Crowd at MME 2026"></div>
+
+<script>
+const open=new Date('2027-04-01T16:00:00+05:00');
+const d=Math.max(0,Math.ceil((open-Date.now())/864e5));
+const el=document.getElementById('days');
+String(d).padStart(3,'0').split('').forEach((c,i)=>{const s=document.createElement('span');s.textContent=c;s.style.animationDelay=(i*120)+'ms';el.appendChild(s)});
+el.setAttribute('aria-label',d+' days until the show');
+</script>
+</body></html>

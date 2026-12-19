@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta name="robots" content="noindex,nofollow"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MME27 · F: Scroll story</title>
+<link rel="stylesheet" href="base.css">
+<!-- Zoom parallax, split scroll, colour shift and sticky cards recipes adapted from cinematic-site-components (MIT, RoboNuggets), rebuilt without GSAP -->
+<style>
+body{background:var(--paper);color:#fff;overflow-x:hidden}
+.zoom,.say{background:var(--ink)}
+.bar{position:fixed;inset:0 0 auto 0;z-index:30}
+.bar .btn{background:var(--yellow);color:var(--ink)}
+/* 1. zoom hero */
+.zoom{height:260vh;position:relative}
+.zoom .stage{position:sticky;top:0;height:100vh;height:100dvh;overflow:hidden;display:grid;place-items:center}
+.zoom .frame{position:absolute;width:100vw;height:100vh;transform:scale(var(--s,.36));will-change:transform;overflow:hidden}
+.zoom .frame img{width:100%;height:100%;object-fit:cover}
+.zoom .w{position:absolute;font-family:'Clash Display';font-weight:700;font-size:clamp(70px,13vw,240px);letter-spacing:-.04em;line-height:.8;z-index:2;will-change:transform}
+.zoom .w1{transform:translateX(calc(-31vw - var(--x,0px)));top:14vh}
+.zoom .w2{transform:translateX(calc(31vw + var(--x,0px)));bottom:12vh;color:var(--cyan)}
+.zoom .end{position:absolute;left:3vw;bottom:8vh;z-index:3;opacity:var(--o,0);transform:translateY(calc((1 - var(--o,0)) * 30px))}
+.zoom .end h1{font-size:clamp(48px,7vw,120px)}
+.zoom .end p{font-size:20px;font-weight:500;margin-top:10px}
+.zoom .end .acts{display:flex;gap:10px;margin-top:20px}
+.btn.wh{background:#fff;color:var(--ink)}
+.zoom .shade{position:absolute;inset:0;background:linear-gradient(to top,rgba(7,27,46,.75),rgba(7,27,46,0) 55%);opacity:var(--o,0);z-index:2}
+/* 2. statement */
+.say{padding:22vh 3vw;font-family:'Clash Display';font-weight:600;font-size:clamp(34px,4.6vw,78px);line-height:1.04;letter-spacing:-.02em;max-width:24ch}
+.say em{font-style:normal;color:var(--cyan)}
+/* 3. split story */
+.split{height:420vh;position:relative}
+.split .stage{position:sticky;top:0;height:100vh;height:100dvh;display:grid;grid-template-columns:1fr 1fr;transition:background .6s var(--ease)}
+.split .num{position:relative;display:flex;flex-direction:column;justify-content:center;padding:0 3vw}
+.split .n{font-family:'Clash Display';font-weight:700;font-size:clamp(90px,15vw,260px);line-height:.85;letter-spacing:-.04em}
+.split .l{font-size:22px;font-weight:500;margin-top:20px;max-width:24ch}
+.split .steps{position:absolute;left:3vw;bottom:6vh;display:flex;gap:8px}
+.split .steps i{width:40px;height:4px;background:currentColor;opacity:.3;transition:opacity .3s}
+.split .steps i.on{opacity:1}
+.split .pics{position:relative;overflow:hidden}
+.split .pics img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.08);transition:opacity .6s var(--ease),transform 1.2s var(--ease)}
+.split .pics img.on{opacity:1;transform:none}
+.st0{background:var(--blue)}.st1{background:var(--cyan);color:var(--ink)}.st2{background:var(--paper);color:var(--ink)}.st3{background:var(--ink)}
+/* 4. three ways */
+.ways{background:var(--paper);color:var(--ink);padding:16vh 3vw}
+.ways a{display:flex;justify-content:space-between;align-items:baseline;gap:20px;text-decoration:none;padding:14px 0}
+.ways a .d{font-size:clamp(56px,9vw,160px);transition:transform .4s var(--ease),color .2s}
+.ways a:hover .d{transform:translateX(24px);color:var(--blue)}
+.ways a span:last-child{font-weight:500;font-size:18px;text-align:right;max-width:26ch}
+/* 5. stacking stall cards */
+.stack{background:var(--paper);color:var(--ink);padding:0 3vw 16vh}
+.stack h2{font-size:clamp(48px,6vw,104px);padding-bottom:5vh}
+.card{position:sticky;display:grid;grid-template-columns:1.1fr 1fr;min-height:72vh;margin-bottom:6vh;overflow:hidden;border-radius:20px}
+.card:nth-of-type(1){top:90px;background:var(--blue);color:#fff}
+.card:nth-of-type(2){top:110px;background:var(--ink);color:#fff}
+.card:nth-of-type(3){top:130px;background:var(--cyan);color:var(--ink)}
+.card .tx{padding:44px;display:flex;flex-direction:column;justify-content:space-between}
+.card .t{font-family:'Clash Display';font-weight:600;font-size:32px}
+.card .x{margin-top:10px;font-size:18px;max-width:34ch}
+.card .p{font-family:'Clash Display';font-weight:700;font-size:clamp(80px,10vw,180px);line-height:.85;letter-spacing:-.03em}
+.card .p small{font-family:Roboto;font-weight:500;font-size:18px;letter-spacing:0;margin-left:8px}
+.card img{width:100%;height:100%;object-fit:cover}
+/* 6. end */
+.end2{background:var(--yellow);color:var(--ink);padding:16vh 3vw 10vh}
+.end2 h2{font-size:clamp(56px,9vw,160px)}
+.end2 .row{display:flex;gap:6vw;flex-wrap:wrap;margin-top:6vh}
+.end2 a{font-family:'Clash Display';font-weight:700;font-size:clamp(26px,3vw,48px);text-decoration:none;border-bottom:3px solid}
+@media (max-width:760px),(prefers-reduced-motion:reduce){
+ .zoom{height:auto}.zoom .stage{position:relative;height:100svh}.zoom .frame{transform:none}
+ .zoom .w{display:none}.zoom .end{opacity:1;transform:none}.zoom .shade{opacity:1}
+ .split{height:auto}.split .stage{position:static;display:block;height:auto}
+ .split .num,.split .pics{display:none}
+ .mstep{display:block!important}
+}
+.mstep{display:none;padding:60px 20px}.mstep .n{font-family:'Clash Display';font-weight:700;font-size:28vw;line-height:.85}.mstep img{margin-top:24px;aspect-ratio:4/3;object-fit:cover;width:100%}
+@media (max-width:760px){
+ .say{padding:90px 20px}.ways{padding:80px 20px}.ways a{flex-direction:column}.ways a span:last-child{text-align:left}
+ .stack{padding:0 12px 80px}.card{grid-template-columns:1fr;min-height:0}.card .tx{padding:26px}.card img{aspect-ratio:16/9}
+ .end2{padding:80px 20px}
+}
+</style></head>
+<body>
+<header class="bar"><img src="../brand/mme27-logo-compact-white.svg" alt="MME27 Maldives Marine Expo"><a class="btn" href="#">Book a stall</a></header>
+
+<section class="zoom" id="zoom"><div class="stage">
+ <div class="frame"><img src="../brand/media-kit-2026-photos/yacht-cover.jpg" alt="A yacht off a Maldives sandbank"></div>
+ <div class="shade"></div>
+ <div class="w w1" aria-hidden="true">MARINE</div><div class="w w2" aria-hidden="true">EXPO 27</div>
+ <div class="end"><h1 class="d">Maldives Marine Expo</h1><p>1–4 April 2027 · Central Park, Hulhumalé</p>
+  <div class="acts"><a class="btn wh" href="#">Book a stall</a></div></div>
+</div></section>
+
+<p class="say">For four days every April, <em>the Maldives boating world</em> sets up on one walkway in Hulhumalé.</p>
+
+<section class="split" id="split"><div class="stage st0" id="sstage">
+ <div class="num"><div class="n" id="sn">6,900+</div><div class="l" id="sl">visitors in 2026</div><div class="steps"><i class="on"></i><i></i><i></i><i></i></div></div>
+ <div class="pics">
+  <img class="on" src="../brand/media-kit-2026-photos/p-004-007.jpg" alt="Crowds at MME 2026">
+  <img src="../brand/media-kit-2026-photos/hero-2026.jpg" alt="Engines on display">
+  <img src="../brand/media-kit-2026-photos/p-004-002.jpg" alt="A stall at MME 2026">
+  <img src="../brand/media-kit-2026-photos/logo-wall.jpg" alt="Logos of brands that exhibited">
+ </div>
+</div>
+ <div class="mstep"><div class="n">6,900+</div><p>visitors in 2026</p><img src="../brand/media-kit-2026-photos/p-004-007.jpg" alt=""></div>
+ <div class="mstep"><div class="n">175+</div><p>stalls on the walkways</p><img src="../brand/media-kit-2026-photos/hero-2026.jpg" alt=""></div>
+ <div class="mstep"><div class="n">82%</div><p>of exhibitors happy they came</p></div>
+ <div class="mstep"><div class="n">130+</div><p>brands across all editions</p></div>
+</section>
+
+<section class="ways">
+ <a href="#"><span class="d">Exhibit</span><span>Stalls from USD 1,400. Pick yours on the floorplan.</span></a>
+ <a href="#"><span class="d">Sponsor</span><span>12 premium titles at USD 4,950.</span></a>
+ <a href="#"><span class="d">Visit</span><span>Stage every evening until 22:00.</span></a>
+</section>
+
+<section class="stack">
+ <h2 class="d">Pick a stall.</h2>
+ <article class="card"><div class="tx"><div class="p">1,400<small>USD</small></div><div><div class="t">Bare space · 3 × 3 m</div><p class="x">Floor space on the walkway. Bring your own build. Corner 1,700.</p></div></div><img src="../brand/media-kit-2026-photos/p-006-014.jpg" alt="A built stall at MME 2026"></article>
+ <article class="card"><div class="tx"><div class="p">1,700<small>USD</small></div><div><div class="t">Booth · 3 × 3 m</div><p class="x">Walls, table, 2 chairs, 2 spotlights, socket and fascia. Corner 1,900.</p></div></div><img src="../brand/media-kit-2026-photos/p-004-002.jpg" alt="A booth at MME 2026"></article>
+ <article class="card"><div class="tx"><div class="p">1,850<small>USD</small></div><div><div class="t">Outdoor · 5 × 5 m</div><p class="x">Room for a boat or an engine. Corner 2,000.</p></div></div><img src="../brand/media-kit-2026-photos/p-004-005.jpg" alt="Boats on display"></article>
+</section>
+
+<section class="end2"><h2 class="d">See you on the walkway.</h2>
+ <div class="row"><a href="tel:+9607701090">+960 770 1090</a><a href="https://wa.me/9607701090">WhatsApp</a><a href="mailto:info@marineexpo.mv">info@marineexpo.mv</a></div></section>
+
+<script>
+const flat=()=>matchMedia('(max-width:760px),(prefers-reduced-motion:reduce)').matches;
+const zoom=document.getElementById('zoom'),split=document.getElementById('split'),stg=document.getElementById('sstage');
+const data=[['6,900+','visitors in 2026'],['175+','stalls on the walkways'],['82%','of exhibitors happy they came'],['130+','brands across all editions']];
+const pics=[...split.querySelectorAll('.pics img')],dots=[...split.querySelectorAll('.steps i')];let cur=0;
+function prog(el){const r=el.getBoundingClientRect();return Math.min(Math.max(-r.top/(r.height-innerHeight),0),1)}
+function tick(){if(flat())return;
+ const z=prog(zoom),e=Math.min(z/0.75,1),ez=1-Math.pow(1-e,3);
+ zoom.style.setProperty('--s',(.36+.64*ez).toFixed(4));zoom.style.setProperty('--x',(ez*60)+'vw');
+ zoom.style.setProperty('--o',Math.max(0,(z-.6)/.3).toFixed(3));
+ const k=Math.min(3,Math.floor(prog(split)*4));
+ if(k!==cur){cur=k;document.getElementById('sn').textContent=data[k][0];document.getElementById('sl').textContent=data[k][1];
+  pics.forEach((p,i)=>p.classList.toggle('on',i===k));dots.forEach((d,i)=>d.classList.toggle('on',i===k));stg.className='stage st'+k}}
+addEventListener('scroll',()=>requestAnimationFrame(tick),{passive:true});tick();
+</script>
+</body></html>

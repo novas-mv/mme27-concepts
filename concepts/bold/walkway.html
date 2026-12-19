@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta name="robots" content="noindex,nofollow"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MME27 · Bold B: The walkway</title>
+<link rel="stylesheet" href="base.css">
+<style>
+body{background:var(--blue);color:#fff}
+.bar .btn{background:#fff;color:var(--blue)}
+.hero{position:relative;padding:0 clamp(20px,3vw,48px);min-height:calc(100vh - 76px);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:24px;align-items:center}
+.hero h1{font-size:clamp(64px,8.4vw,150px)}
+.hero h1 span{display:block}
+.hero .sub{margin-top:28px;font-size:19px;max-width:30ch}
+.hero .sub b{font-weight:700}
+.hero .acts{margin-top:28px;display:flex;gap:12px;flex-wrap:wrap}
+.btn.y{background:var(--yellow);color:var(--ink)}
+.btn.o{border:2px solid #fff;color:#fff;padding:12px 20px}
+/* map */
+.map{width:100%;height:auto;overflow:visible}
+.map .walk{fill:none;stroke:rgba(255,255,255,.22);stroke-width:46;stroke-linecap:round;stroke-linejoin:round}
+.map .s{fill:var(--blue);stroke:#fff;stroke-width:2.5;cursor:pointer;transition:fill .15s}
+.map .s.sold{fill:#0A4C84;stroke:#3f7fb8}
+.map .s:hover{fill:#fff}
+.map .s.pick{fill:var(--yellow);stroke:var(--yellow)}
+.map .s.big{stroke-width:3}
+.map text{font-family:'Clash Display';font-weight:600;fill:#fff}
+.map .lbl{font-size:30px;letter-spacing:.02em}
+.map .lbl2{font-family:Roboto;font-weight:500;font-size:15px;fill:#cfe2f3}
+.map .grass{fill:#0B5799}
+.tag{margin:8px 0 0 auto;background:var(--ink);padding:14px 18px;border-radius:14px;font-size:15px;max-width:290px}
+.tag b{display:block;font-family:'Clash Display';font-weight:600;font-size:22px}
+.tag .k{display:flex;gap:14px;margin-top:8px;font-size:13px;color:#cfe2f3}
+.tag i{display:inline-block;width:12px;height:12px;border:2px solid #fff;margin-right:6px;vertical-align:-1px}
+.tag i.f{background:#0A4C84;border-color:#3f7fb8}.tag i.p{background:var(--yellow);border-color:var(--yellow)}
+@keyframes pop{from{opacity:0;transform:scale(.4)}}
+.map .s{transform-box:fill-box;transform-origin:center;animation:pop .45s var(--ease) both}
+/* sizes drawn to scale */
+.sizes{background:var(--paper);color:var(--ink);padding:clamp(64px,8vw,120px) clamp(20px,3vw,48px)}
+.sizes h2{font-size:clamp(44px,6vw,96px);max-width:14ch}
+.row{display:flex;align-items:flex-end;gap:clamp(20px,4vw,64px);margin-top:56px;flex-wrap:wrap}
+.st{display:flex;flex-direction:column;gap:14px}
+.sq{border:3px solid var(--blue);display:grid;place-items:center;font-family:'Clash Display';font-weight:600;color:var(--blue);position:relative}
+.sq.b{background:var(--blue);color:#fff}
+.s3{width:calc(var(--m)*3);height:calc(var(--m)*3)}
+.s5{width:calc(var(--m)*5);height:calc(var(--m)*5)}
+.row{--m:clamp(40px,4.2vw,64px)}
+.st .p{font-family:'Clash Display';font-weight:700;font-size:clamp(34px,3.4vw,52px);line-height:1}
+.st .p small{font-family:Roboto;font-weight:500;font-size:15px;color:#3b5068;margin-left:6px}
+.st .n{font-weight:700;font-size:18px}
+.st .x{font-size:15px;color:#3b5068;max-width:28ch}
+.foot{margin-top:48px;font-size:15px;color:#3b5068}
+.foot b{color:var(--ink)}
+@media (max-width:900px){
+ .hero{grid-template-columns:1fr;min-height:0;padding-top:16px;padding-bottom:40px}
+ .tag{position:static;margin-top:8px}
+}
+</style></head>
+<body>
+<header class="bar"><img src="../brand/mme27-logo-compact-white.svg" alt="MME27 Maldives Marine Expo">
+<nav><a href="#">Exhibit</a><a href="#">Floorplan</a><a href="#">Sponsor</a><a href="#">Programme</a><a href="#">Contact</a></nav>
+<a class="btn" href="#">Book a stall</a></header>
+
+<section class="hero">
+ <div>
+  <h1 class="d"><span>Pick</span><span>your</span><span>spot.</span></h1>
+  <p class="sub">175 stalls line the walkways of Central Park, Hulhumalé. <b>1–4 April 2027.</b></p>
+  <div class="acts"><a class="btn y" href="#">Open the floorplan</a><a class="btn o" href="#">I want to visit</a></div>
+ </div>
+ <div style="position:relative">
+ <svg class="map" viewBox="0 0 760 640" role="img" aria-label="Central Park walkways with stalls. North to Semilis and Metro Mall, east to the main entrance on Amin Avenue, south to the ferry terminal.">
+  <rect class="grass" x="120" y="120" width="460" height="400" rx="28"/>
+  <path class="walk" d="M90 80 H640 V560 H90"/>
+  <text class="lbl" x="90" y="40">NORTH</text><text class="lbl2" x="222" y="38">to Semilis and Metro Mall</text>
+  <text class="lbl" x="684" y="150" transform="rotate(90 684 150)">EAST</text><text class="lbl2" x="684" y="240" transform="rotate(90 684 240)">main entrance, Amin Avenue</text>
+  <text class="lbl" x="90" y="622">SOUTH</text><text class="lbl2" x="222" y="620">to the ferry terminal</text>
+  <g id="stalls"></g>
+  <text class="lbl2" x="250" y="330">Boat and equipment display</text>
+ </svg>
+ <div class="tag"><b>S-14 · corner</b>Booth, 3 × 3 m, USD 1,900. Tap a stall to send it to us on WhatsApp.
+  <div class="k"><span><i></i>Free</span><span><i class="f"></i>Taken</span><span><i class="p"></i>Your pick</span></div></div>
+ </div>
+</section>
+
+<section class="sizes">
+ <h2 class="d">Three sizes. Drawn to scale.</h2>
+ <div class="row">
+  <div class="st"><div class="sq s3">3 × 3 m</div><div class="n">Bare space · S, C</div><div class="p">1,400<small>USD · corner 1,700</small></div><div class="x">Floor space only. Bring your own build.</div></div>
+  <div class="st"><div class="sq s3 b">3 × 3 m</div><div class="n">Booth · S, C</div><div class="p">1,700<small>USD · corner 1,900</small></div><div class="x">Walls, table, 2 chairs, 2 spotlights, socket, fascia.</div></div>
+  <div class="st"><div class="sq s5">5 × 5 m</div><div class="n">Outdoor · B, K</div><div class="p">1,850<small>USD · corner 2,000</small></div><div class="x">Room for a boat, an engine or a dive pool.</div></div>
+ </div>
+ <p class="foot">Prices plus GST. <b>Order backdrops and raised floors by 5 January 2027.</b> After that they cost 18% more.</p>
+</section>
+
+<script>
+// stalls along the three walkways (availability is sample data)
+const g=document.getElementById('stalls'),ns='http://www.w3.org/2000/svg';
+const sold=new Set([2,3,6,9,10,15,18,19,24,27,31,33,36]);let i=0;
+function st(x,y,w,label){const r=document.createElementNS(ns,'rect');r.setAttribute('x',x);r.setAttribute('y',y);r.setAttribute('width',w);r.setAttribute('height',w);r.setAttribute('rx',3);
+ r.setAttribute('class','s'+(sold.has(i)?' sold':'')+(w>30?' big':'')+(i===14?' pick':''));r.style.animationDelay=(i*18)+'ms';
+ r.setAttribute('tabindex',sold.has(i)?-1:0);r.setAttribute('aria-label',label+(sold.has(i)?' taken':' free'));g.appendChild(r);i++}
+for(let k=0;k<12;k++)st(130+k*40,110,26,'North stall '+(k+1));
+for(let k=0;k<8;k++)st(600,140+k*48,30,'East stall '+(k+1));
+for(let k=0;k<10;k++)st(140+k*44,490,26,'South stall '+(k+1));
+for(let k=0;k<3;k++)st(180+k*120,200,82,'Outdoor stall K'+(k+1));
+for(let k=0;k<3;k++)st(180+k*120,350,82,'Outdoor stall B'+(k+1));
+</script>
+</body></html>

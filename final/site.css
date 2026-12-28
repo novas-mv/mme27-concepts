@@ -48,10 +48,13 @@ em{font-style:normal;color:var(--blue)}
 .stack{position:relative}
 .ph,.tag,.ticket,.card,.strip{rotate:var(--r,0deg);transition:rotate .35s var(--slap),scale .35s var(--slap)}
 .ph{overflow:hidden;background:#cfdbe6;box-shadow:var(--shadow)}
-@media (hover:hover){.ph:hover,.ticket:hover,.card:not(.pick):hover{rotate:0deg;scale:1.03;z-index:9}}
+/* .up = the piece under the mouse, set by site.js. Not :hover, because a piece that moves away from the mouse would flicker */
+.ph.up,.ticket.up,.card.up{rotate:0deg;scale:1.03;z-index:4}
+/* price tags stay in front of everything in a collage, also a hovered photo (4) */
+.stack .tag,.scatter .tag,.wall .tag,.way .tag{z-index:5}
 .stack .ph{position:absolute}
 .ph img,.ph video{width:100%;height:100%;object-fit:cover}
-.stack .tag{position:absolute;z-index:5}
+.stack .tag{position:absolute}
 .clip{position:relative}
 .clip .ph{aspect-ratio:9/16}
 .clip .btn{position:absolute;left:18px;bottom:18px}
@@ -128,7 +131,7 @@ em{font-style:normal;color:var(--blue)}
 .way b{display:block;font:700 calc(var(--u)*12.4)/.8 var(--display);letter-spacing:-.03em;padding:.16em .15em .18em;background:#fff;box-shadow:var(--shadow)}
 .way:nth-of-type(1){--r:-3deg}.way:nth-of-type(2){--r:2deg;margin:calc(var(--u)*-.6) 0 0 calc(var(--u)*13)}.way:nth-of-type(3){--r:-1.5deg;margin:calc(var(--u)*-.4) 0 0 calc(var(--u)*4)}
 .way:nth-of-type(2) b{background:var(--blue);color:#fff}.way:nth-of-type(3) b{background:var(--ink);color:#fff}
-.way:hover,.way:focus-visible{translate:14px 0;rotate:0deg}
+.way.up,.way:focus-visible{translate:14px 0;rotate:0deg}
 .way .tag{position:absolute;left:calc(100% - 10px);bottom:16%;--r:6deg;font-size:clamp(20px,1.9vw,30px)}
 .way:nth-of-type(2) .tag{left:auto;right:5%;bottom:auto;top:calc(var(--u)*-3.2);--r:-5deg}
 /* numbers on strips of paper */
@@ -146,6 +149,7 @@ main{overflow-x:clip}
 .hand{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.3fr);gap:clamp(32px,4vw,64px);align-items:center;overflow-x:clip}
 .fan{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:20px 10px 70px}
 .fan .ticket{min-height:320px;margin:0 -8px}
+.fan .ticket.up:nth-child(1){z-index:1}.fan .ticket.up:nth-child(2){z-index:2}  /* never covers the next price */
 .fan .ticket:nth-child(1){--r:-6deg;margin-top:30px}.fan .ticket:nth-child(2){--r:2deg;margin-top:-14px;z-index:2}.fan .ticket:nth-child(3){--r:7deg;margin-top:52px;margin-bottom:-52px;z-index:3}
 /* days pinned up */
 .pinned{margin-bottom:60px}
@@ -161,7 +165,7 @@ main{overflow-x:clip}
 
 /* exhibit */
 .stall{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);align-items:center;margin-top:clamp(56px,7vw,104px)}
-.stall .ph,.stall .ph:hover{z-index:0}  /* the price stays in front */
+.stall .ph,.stall .ph.up{z-index:0}  /* the price stays in front */
 .stall .ph{aspect-ratio:16/10;grid-row:1;grid-column:1;--r:-2.5deg}
 .stall .ticket{grid-row:1;grid-column:2;margin-left:-64px;z-index:2;min-height:340px;--r:3deg}
 .stall:nth-of-type(even){grid-template-columns:minmax(0,1fr) minmax(0,1.5fr)}
@@ -174,7 +178,7 @@ main{overflow-x:clip}
 .wall{position:relative;margin-top:clamp(56px,6vw,90px)}
 .wall img{width:100%}
 .wall .paper{background:#fff;padding:clamp(16px,2.4vw,36px);box-shadow:var(--shadow);rotate:-1.2deg}
-.wall .tag{position:absolute;z-index:3;left:-12px;top:-38px;--r:-6deg;font-size:clamp(28px,3.4vw,52px)}
+.wall .tag{position:absolute;left:-12px;top:-38px;--r:-6deg;font-size:clamp(28px,3.4vw,52px)}
 .only-phone{display:none}
 
 /* sponsor */
@@ -289,7 +293,7 @@ main{overflow-x:clip}
 .dir li:nth-child(3n+1) .ex{rotate:-.8deg}.dir li:nth-child(3n+2) .ex{rotate:.6deg}.dir li:nth-child(5n) .ex{rotate:1.2deg}
 .ex .logo{grid-column:1/-1;aspect-ratio:16/10;display:grid;place-items:center;border-bottom:1px solid var(--line);color:var(--soft);font-size:16px}.ex .logo img{max-width:76%;max-height:70%;object-fit:contain}
 .ex b{font:600 19px/1.15 var(--display);padding:14px 0 16px 16px;overflow-wrap:anywhere}.ex .no{padding:14px 16px 16px 0;font-weight:700;color:var(--blue)}
-@media (hover:hover){.dir li .ex:hover{rotate:0deg;scale:1.03}}
+@media (hover:hover){.dir li:hover .ex{rotate:0deg;scale:1.03}}
 /* the list view: the same cards as single lines */
 .dir.lines ul{display:block;columns:2;column-gap:var(--space-8)}.dir.lines li{break-inside:avoid}
 .dir.lines .ex{grid-template-columns:88px minmax(0,1fr) auto;align-items:center;align-content:center;gap:0 var(--space-4);min-height:64px;rotate:none!important;scale:none!important;background:none;box-shadow:none;border-bottom:1px solid var(--line)}

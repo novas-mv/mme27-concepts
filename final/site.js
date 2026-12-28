@@ -15,8 +15,29 @@ label()});
 // Pause button for the moving bands
 document.querySelectorAll('.pause').forEach(b=>b.addEventListener('click',()=>{const s=document.body.classList.toggle('still');b.textContent=s?'Play the moving words':'Pause the moving words'}));
 // Three ways in: the word you point at brings up its photo
-(()=>{const w=[...document.querySelectorAll('.way')],p=[...document.querySelectorAll('.pics .ph')];
-w.forEach((a,i)=>['pointerenter','focus'].forEach(e=>a.addEventListener(e,()=>p.forEach((x,k)=>x.classList.toggle('top',k===i)))))})();
+const ways=[...document.querySelectorAll('.way')],pics=[...document.querySelectorAll('.pics .ph')];
+const bring=a=>pics.forEach((x,k)=>x.classList.toggle('top',k===ways.indexOf(a)));
+ways.forEach(a=>a.addEventListener('focus',()=>bring(a)));
+// Hover for photos, tickets, cards and the three words. They tilt and slide when pointed at, so each is tested
+// against the place where it rests: it stays up until the mouse leaves that place, and cannot flicker.
+(()=>{let up=null,x=-1,y=-1,wait=0;
+const css=(e,p)=>parseFloat(getComputedStyle(e).getPropertyValue(p))||0;
+const piece=e=>{const p=e?.closest?.('.way,.ph,.ticket,.card');if(!p||p.closest('.stage,.finder')||p.matches('.pick'))return null;return p.closest('.clip.ph')||p};
+// is the mouse in a w by h box around cx, cy, turned by deg?
+const box=(cx,cy,w,h,deg)=>{const a=-deg*Math.PI/180,dx=x-cx,dy=y-cy;return Math.abs(dx*Math.cos(a)-dy*Math.sin(a))<=w/2&&Math.abs(dx*Math.sin(a)+dy*Math.cos(a))<=h/2};
+const rests=(e,pad=0)=>{const b=e.getBoundingClientRect(),way=e.matches('.way'),r=css(e,'--r'),cx=b.left+b.width/2-(way?css(e,'translate'):0),cy=b.top+b.height/2,w=e.offsetWidth,h=e.offsetHeight,p=pad*2;
+ if(box(cx,cy,w+p,h+p,r))return true;const t=way&&e.querySelector('.tag');if(!t)return false;
+ const a=r*Math.PI/180,dx=t.offsetLeft+t.offsetWidth/2-w/2,dy=t.offsetTop+t.offsetHeight/2-h/2;
+ return box(cx+dx*Math.cos(a)-dy*Math.sin(a),cy+dx*Math.sin(a)+dy*Math.cos(a),t.offsetWidth+p,t.offsetHeight+p,r+css(t,'--r'))};
+const front=e=>e.matches('.ph')?0:1; // words, tickets and cards lie on top of photos
+const set=e=>{if(e===up)return;up?.classList.remove('up');up=e;e?.classList.add('up');if(e?.matches('.way'))bring(e)};
+const look=()=>{wait=0;if(up&&!up.isConnected)up=null;const p=x<0?null:piece(document.elementFromPoint(x,y)),ok=p&&rests(p,1);if(p===up)return;
+ if(up&&x>=0&&rests(up,6)&&!(ok&&front(p)>front(up)))return;
+ set(ok?p:null)};
+const soon=()=>{wait||(wait=requestAnimationFrame(look))};
+addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;x=e.clientX;y=e.clientY;soon()},{passive:true});
+addEventListener('scroll',()=>{if(x>=0)soon()},{passive:true});
+document.documentElement.addEventListener('pointerleave',()=>{x=-1;soon()})})();
 // Motion: skipped in full when the visitor asks for less
 if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
  // Pieces land on the page as they scroll in, one after another

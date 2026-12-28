@@ -225,7 +225,7 @@ main{overflow-x:clip}
 .types button:nth-child(odd){rotate:-1deg}.types button:nth-child(even){rotate:.8deg}
 .types b{font:600 24px/1.2 var(--display);grid-column:1/-1}
 .types span{grid-column:1/-1}.types .from{grid-column:1;font-weight:700;margin-top:8px}.types .n{grid-column:2;margin-top:8px}
-.types button:hover{rotate:0deg}.types [aria-pressed=true]{background:var(--ink);color:#fff;rotate:0deg}
+.types button:hover{rotate:0deg}.types [aria-pressed=true]{background:var(--on);color:var(--on-text);rotate:0deg}
 .key{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:16px;font-size:16px}
 .key li{display:flex;align-items:center;gap:8px}.key i{width:24px;height:18px}
 .key .f{background:var(--blue)}.key .p{background:var(--yellow);box-shadow:inset 0 0 0 2px var(--ink)}.key .s{background:var(--taken)}.key .h{background:repeating-linear-gradient(45deg,#fff 0 4px,var(--edge) 4px 8px)}
@@ -310,7 +310,7 @@ main{overflow-x:clip}
 @media (max-width:860px),(max-height:520px){.dock.none .pick p b{display:block}}
 
 /* the design system page */
-.ds{padding:var(--space-9) var(--pad) var(--sec)}.ds section{margin-top:var(--space-9)}.ds h2{font-size:36px;margin-bottom:var(--space-5)}.ds h1{font-size:clamp(46px,6vw,84px)}
+.ds{padding:var(--space-9) var(--pad) var(--sec)}.ds section{margin-top:var(--space-9)}.ds h2{font-size:36px;margin-bottom:var(--space-5)}.ds h1{font-size:clamp(46px,6vw,84px)}.ds section>h3{margin:var(--space-6) 0 var(--space-3)}
 .ds-row{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-4)}.ds-row .field{flex:1 1 180px;max-width:420px}.ds-row.paper{gap:var(--space-7);margin-top:var(--space-7)}.ds-row .ph{width:260px;aspect-ratio:3/2}
 .ds-table{width:100%;border-collapse:collapse;text-align:left}.ds-table th,.ds-table td{padding:var(--space-4) var(--space-4) var(--space-4) 0;border-top:1px solid var(--line);vertical-align:middle}.ds-table thead th{border:0;font-weight:500;color:var(--soft);padding-top:0}.ds-table code{font:500 15px ui-monospace,Menlo,monospace}
 .ds-blue{display:inline-block;background:var(--blue);padding:var(--space-2);margin-left:var(--space-2)}
@@ -390,7 +390,7 @@ main{overflow-x:clip}
  .dock{inset:0;display:flex;flex-direction:column;justify-content:space-between;gap:0}
  .dock .types{display:flex;gap:6px;overflow:visible;padding:0 16px 10px;background:var(--paper);box-shadow:0 1px 0 var(--line)}
  .dock .types button,.dock .types .every{display:block!important;flex:auto;min-height:var(--control-small);padding:0 6px;text-align:center;rotate:none;box-shadow:none;background:var(--tint)}
- .dock .types [aria-pressed=true]{background:var(--ink)}
+ .dock .types [aria-pressed=true]{background:var(--on)}
  .dock .types b{font:500 15px var(--text)}.dock .types b i,.dock .types button span{display:none!important}
  .dock .pick{position:static;display:block;padding:6px 16px 10px;box-shadow:0 -1px 0 var(--line)}
  .dock .pick.has{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 16px;align-items:center}.pick.has .ask,.pick.has .mine{grid-column:1/-1;min-width:0}

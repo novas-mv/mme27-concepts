@@ -9,8 +9,9 @@
  --space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-5:24px;--space-6:32px;--space-7:40px;--space-8:48px;--space-9:64px;
  /* shape */
  --radius:0;
- /* controls: two heights, one border, one focus ring */
- --control:48px;--control-small:44px;--border:2px solid var(--ink);--ring:var(--blue);
+ /* controls: two heights, one border, one focus ring. --on is the colour of the choice that is on */
+ --control:48px;--control-small:44px;--outline:var(--ink);--border:2px solid var(--outline);--ring:var(--blue);
+ --on:var(--ink);--on-text:#fff;--on-ring:var(--yellow);
  /* type */
  --display:'Clash Display',sans-serif;--text:Roboto,system-ui,sans-serif;--label:700 16px/1.2 var(--text);
  /* depth and motion */
@@ -22,11 +23,11 @@
 /* Button: blue for the main action, .line for the second one, .white on blue or on a photo, .small in tight places */
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:var(--control);padding:var(--space-2) var(--space-5);border-radius:var(--radius);border:2px solid var(--blue);background:var(--blue);color:#fff;font:var(--label);text-decoration:none;white-space:nowrap;cursor:pointer;transition:transform .14s var(--ease),background .14s}
 .btn:active{transform:scale(.97)}
-.btn.line{background:transparent;border-color:var(--ink);color:var(--ink)}
+.btn.line{background:transparent;border-color:var(--outline);color:var(--ink)}
 .btn.white{background:#fff;border-color:#fff;color:var(--ink)}
 .btn.small{min-height:var(--control-small);padding:var(--space-2) var(--space-4)}
 @media (hover:hover){.btn:hover{background:var(--blue-dark)}.btn.line:hover{background:#fff}.btn.white:hover{background:var(--tint)}}
-.btn.line.white{background:#fff;border-color:var(--ink)}.btn[aria-pressed=true].line{background:var(--ink);color:#fff}
+.btn.line.white{background:#fff;border-color:var(--outline)}.btn[aria-pressed=true].line{background:var(--on);color:var(--on-text)}
 
 /* Icon button: one sign, same height as a small button */
 .icon-btn{width:var(--control-small);height:var(--control-small);flex:none;display:grid;place-items:center;border:0;border-radius:var(--radius);background:none;color:var(--ink);font:400 26px/1 var(--text);cursor:pointer}
@@ -37,7 +38,7 @@
 .seg{display:inline-flex;flex:none;height:var(--control);border:var(--border);border-radius:var(--radius);background:#fff}
 .seg>*{display:grid;place-items:center;min-width:var(--control-small);padding:0 var(--space-4);border:0;border-radius:var(--radius);background:none;color:var(--ink);font:var(--label);text-decoration:none;white-space:nowrap;cursor:pointer}
 .seg>:focus-visible{outline-offset:-5px}
-.seg>[aria-current=true],.seg>[aria-pressed=true]{background:var(--ink);color:#fff;--ring:var(--yellow)}
+.seg>[aria-current=true],.seg>[aria-pressed=true]{background:var(--on);color:var(--on-text);--ring:var(--on-ring)}
 @media (hover:hover){.seg>:not([aria-current=true],[aria-pressed=true]):hover{background:var(--tint)}}
 
 /* Text field and select */
@@ -47,7 +48,7 @@ select.field{height:var(--control-small);padding-right:30px;font:500 16px var(--
 
 /* Filter chip */
 .chip{min-height:var(--control);padding:0 var(--space-4);border:0;border-radius:var(--radius);background:var(--tint);color:var(--ink);font:500 16px var(--text);white-space:nowrap;cursor:pointer}
-.chip[aria-pressed=true]{background:var(--ink);color:#fff}
+.chip[aria-pressed=true]{background:var(--on);color:var(--on-text)}
 @media (hover:hover){.chip:not([aria-pressed=true]):hover{background:var(--tint-dark)}}
 
 /* Text button */

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Book a stall · MME27</title>
+<link rel="icon" href="brand/logo.svg">
+<link rel="preconnect" href="https://api.fontshare.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=clash-display@500,600,700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="ds.css"><link rel="stylesheet" href="site.css">
+</head>
+<body>
+<header class="bar"><a class="logo" href="index.html"><img src="brand/logo.svg" width="112" height="52" alt="Maldives Marine Expo 2027, home"></a>
+<nav id="nav" aria-label="Main"><a href="exhibit.html">Exhibit</a><a href="exhibitors.html">Exhibitors</a><a href="sponsor.html">Sponsor</a><a href="programme.html">Programme</a><a href="contact.html">Contact</a></nav>
+<div class="right"><a class="btn" href="book.html">Book a stall</a><button class="icon-btn line menu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path class="bars" d="M1 4h20M1 11h20M1 18h20"/><path class="cross" d="m4 4 14 14M18 4 4 18"/></svg></button></div></header>
+<main>
+<section class="stage" id="stage" aria-label="Choose your stall">
+<div class="dock">
+<h1>Choose your stall.</h1>
+<div class="types" id="types" role="group" aria-label="What do you need?"></div>
+<div class="card pick" id="pick"></div>
+</div>
+<svg id="svg" role="group" aria-label="Map of the stalls in Central Park. Every free stall is also in the list."><image href="media/park.svg" width="1400" height="1658"/><g id="halls"></g><g id="stalls"></g><g id="names" aria-hidden="true"></g></svg>
+<div class="card listbox" id="listbox" hidden><h2 id="where"></h2><div class="rows" id="list"></div></div>
+<ul class="key" aria-label="Key"><li><i class="f"></i>Free</li><li><i class="p"></i>Your pick</li><li><i class="h"></i>On hold</li><li><i class="s"></i>Taken</li></ul>
+<div class="zoomer"><div class="seg"><button type="button" id="out" aria-label="Zoom out">−</button><button type="button" id="in" aria-label="Zoom in">+</button></div><button class="btn line white" type="button" id="all">Whole park</button><button class="btn line white" type="button" id="mode" aria-pressed="false">List</button></div>
+<div class="tag hovertag" id="price" aria-hidden="true" hidden></div>
+<p class="sr" role="status" id="say"></p>
+</section>
+<section class="sec blue split">
+<div><h2>Need help to choose?</h2><p class="lead">Tell us the size you want and what you plan to show.</p>
+<div class="cta"><a class="btn white" href="https://wa.me/9607701090">WhatsApp the sales team</a></div>
+<p style="margin-top:28px">Stall numbers and which stalls are free are sample data until the live list is connected. The layout may still change.</p></div>
+<figure class="official"><a href="media/floorplan-official.webp"><img src="media/floorplan-official.webp" width="1400" height="1658" loading="lazy" alt="The organiser’s official floorplan of Central Park. Open it full size."></a>
+<figcaption>The organiser’s official layout.</figcaption></figure>
+</section>
+<script src="map.js"></script><script src="book.js"></script>
+</main>
+<footer class="foot">
+<a class="big" href="tel:+9607701090">+960 770 1090</a>
+<a class="big" href="mailto:info@marineexpo.mv">info@marineexpo.mv</a>
+<div class="row"><span>MME27, <span class="nb">1–4 April 2027</span>, <span class="nb">Central Park, Hulhumalé.</span> <span class="nb">By MEDIUM Events.</span></span>
+<span class="links"><a href="https://wa.me/9607701090">WhatsApp</a><a href="https://linktr.ee/marineexpo">Linktree</a><a href="exhibit.html">Exhibit</a><a href="exhibitors.html">Exhibitors</a><a href="sponsor.html">Sponsor</a><a href="programme.html">Programme</a><a href="contact.html">Contact</a></span></div>
+</footer>
+<script src="site.js"></script>
+</body></html>

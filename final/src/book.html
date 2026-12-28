@@ -1,0 +1,22 @@
+Book a stall · MME27
+<section class="stage" id="stage" aria-label="Choose your stall">
+<div class="dock">
+<h1>Choose your stall.</h1>
+<div class="types" id="types" role="group" aria-label="What do you need?"></div>
+<div class="card pick" id="pick"></div>
+</div>
+<svg id="svg" role="group" aria-label="Map of the stalls in Central Park. Every free stall is also in the list."><image href="media/park.svg" width="1400" height="1658"/><g id="halls"></g><g id="stalls"></g><g id="names" aria-hidden="true"></g></svg>
+<div class="card listbox" id="listbox" hidden><h2 id="where"></h2><div class="rows" id="list"></div></div>
+<ul class="key" aria-label="Key"><li><i class="f"></i>Free</li><li><i class="p"></i>Your pick</li><li><i class="h"></i>On hold</li><li><i class="s"></i>Taken</li></ul>
+<div class="zoomer"><div class="seg"><button type="button" id="out" aria-label="Zoom out">−</button><button type="button" id="in" aria-label="Zoom in">+</button></div><button class="btn line white" type="button" id="all">Whole park</button><button class="btn line white" type="button" id="mode" aria-pressed="false">List</button></div>
+<div class="tag hovertag" id="price" aria-hidden="true" hidden></div>
+<p class="sr" role="status" id="say"></p>
+</section>
+<section class="sec blue split">
+<div><h2>Need help to choose?</h2><p class="lead">Tell us the size you want and what you plan to show.</p>
+<div class="cta"><a class="btn white" href="https://wa.me/9607701090">WhatsApp the sales team</a></div>
+<p style="margin-top:28px">Stall numbers and which stalls are free are sample data until the live list is connected. The layout may still change.</p></div>
+<figure class="official"><a href="media/floorplan-official.webp"><img src="media/floorplan-official.webp" width="1400" height="1658" loading="lazy" alt="The organiser’s official floorplan of Central Park. Open it full size."></a>
+<figcaption>The organiser’s official layout.</figcaption></figure>
+</section>
+<script src="map.js"></script><script src="book.js"></script>

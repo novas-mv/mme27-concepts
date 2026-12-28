@@ -109,6 +109,9 @@ h2{font-size:clamp(34px,4.4vw,54px);line-height:1.05}
 .look-grid{display:grid;grid-template-columns:3fr 1fr;gap:16px;align-items:start}
 .look-pages{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:16px}
 .look-pages figcaption{padding:8px 12px;font-size:13px}
+.look-pages.three{grid-template-columns:repeat(3,1fr);gap:16px}.look-pages a{text-decoration:none}.look-pages a:hover figcaption{color:var(--ink);background:var(--soft)}
+.chosen{display:inline-block;vertical-align:.3em;margin-left:8px;padding:8px 14px;background:var(--yellow);color:var(--ink);font:700 16px/1 var(--sans);letter-spacing:0}
+.btn.on-blue{margin-top:32px;background:#fff;color:var(--blue)}.btn.on-blue:hover,.btn.on-blue:focus-visible{background:var(--soft)}
 
 /* Needs */
 .checklist{display:grid;grid-template-columns:1fr 1fr;gap:0 48px}
@@ -134,6 +137,7 @@ h2{font-size:clamp(34px,4.4vw,54px);line-height:1.05}
 
 a:focus-visible,.btn:focus-visible{outline:3px solid var(--yellow);outline-offset:3px}
 
+@media (max-width:1300px){.snav ol{gap:0}.snav ol a{padding:8px}}
 @media (max-width:1100px){
   .snav-home{display:none}
   .snav ol{margin-left:0}
@@ -146,10 +150,11 @@ a:focus-visible,.btn:focus-visible{outline:3px solid var(--yellow);outline-offse
   .path li::after{display:none}
   .look-grid{grid-template-columns:1fr}
   .lg-mob{max-width:320px}
-  .look-pages{grid-template-columns:1fr 1fr}
+  .look-pages,.look-pages.three{grid-template-columns:1fr 1fr}
   .sm-tree{grid-template-columns:1fr 1fr}
 }
 @media (max-width:560px){
+  .chosen{margin-left:0}
   body{font-size:16px}
   .lede{font-size:17px}
   .points li{padding:22px;font-size:16.5px}

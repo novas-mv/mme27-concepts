@@ -1,0 +1,21 @@
+Exhibitors · MME27
+<div class="finder" id="finder">
+<h1>Exhibitors</h1>
+<div class="find" id="tools"><nav class="seg" id="views" aria-label="View"><a href="#cards">Cards</a><a href="#list">List</a><a href="#plan">Floor plan</a></nav>
+<input class="field" type="search" id="q" aria-label="Search a name or a stall number" placeholder="Search" autocomplete="off" enterkeyhint="search">
+<button class="icon-btn line look" type="button" id="look" aria-label="Search" aria-expanded="false" aria-controls="q"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="9" cy="9" r="6.3"/><path d="m13.8 13.8 6 6"/></svg></button><button class="icon-btn line look" type="button" id="unlook" aria-label="Close search">×</button>
+<div class="zones" id="zones" role="group" aria-label="Part of the park"></div></div>
+</div>
+<div class="dir" id="who"></div>
+<section class="stage plan" id="stage" aria-label="Floor plan" hidden>
+<svg id="svg" role="group" aria-label="Map of the stalls in Central Park. Every exhibitor is also in the list."><image href="media/park.svg" width="1400" height="1658"/><g id="halls"></g><g id="stalls"></g><g id="names" aria-hidden="true"></g></svg>
+<p class="found" id="found" hidden></p>
+<ul class="key" aria-label="Key"><li><i class="f"></i>Exhibitor</li><li><i class="o"></i>No exhibitor yet</li></ul>
+<div class="zoomer"><div class="seg"><button type="button" id="out" aria-label="Zoom out">−</button><button type="button" id="in" aria-label="Zoom in">+</button></div><button class="btn line white" type="button" id="all">Whole park</button></div>
+<div class="tag hovertag" id="price" aria-hidden="true" hidden></div>
+</section>
+<p class="sr" role="status" id="say"></p>
+<section class="sec blue" id="open"><h2 id="free"></h2><p class="lead">Pick one on the map and send it to us.</p>
+<div class="cta"><a class="btn white" href="book.html">Book a stall</a></div></section>
+<p class="sample" id="sample">Sample data. The names are from past expos. Nobody here is confirmed for 2027 yet.</p>
+<script src="map.js"></script><script src="exhibitors.js"></script>

@@ -1,6 +1,9 @@
 // Booking: choose a type, pick free stalls, send the list to the sales team
 (()=>{
-let type=null;const picks=new Map(),T=()=>types.find(t=>t.id===type);
+let type=null;
+// The picks stay for this visit, so a look at another page does not lose them
+const KEY='mme27-picks',saved=()=>{try{return JSON.parse(sessionStorage.getItem(KEY))||[]}catch{return []}};
+const picks=new Map(saved().filter(([id,k])=>stalls.some(s=>s.id===id&&s.s==='free'&&('SC'.includes(s.c)?k==='bare'||k==='booth':k===null)))),T=()=>types.find(t=>t.id===type);
 const typeOf=s=>s.c==='D'?'south':'BK'.includes(s.c)?'outdoor':type==='booth'?'booth':'bare';
 const cost=id=>{const p=price[get(id).c];return typeof p==='object'?p[picks.get(id)]:p};
 const tagOf=s=>{const p=price[s.c];return typeof p==='object'?(type&&p[type]?usd(p[type]):'From '+usd(p.bare)):p?usd(p):'Price on request'};
@@ -31,7 +34,8 @@ function render(){const t=T();
  $('list').querySelectorAll('button').forEach(b=>b.onclick=()=>toggle(b.dataset.row));if(keep)$('list').querySelector(`[data-row="${keep}"]`)?.focus();
  tray();$('stage').style.setProperty('--pick',$('pick').offsetHeight+'px')}
 const kind=id=>({bare:'Bare',booth:'Booth'})[picks.get(id)]||(get(id).c==='D'?'Diving':'Outdoor');
-function tray(){const P=$('pick'),ids=[...picks.keys()],t=T(),n=stalls.filter(s=>s.s==='free'&&(!t||t.cats.includes(s.c))).length;
+const early=new Date()<new Date('2027-01-06T00:00+05:00');  // extras cost more after 5 January, Maldives time
+function tray(){try{sessionStorage.setItem(KEY,JSON.stringify([...picks]))}catch{}const P=$('pick'),ids=[...picks.keys()],t=T(),n=stalls.filter(s=>s.s==='free'&&(!t||t.cats.includes(s.c))).length;
  // One line for phones: what to do now, and the way to the list
  const line=(a,b)=>`<div class="ask"><p><b>${a}</b>${b}</p><button class="link" type="button">${$('listbox').hidden?'List':'Map'}</button></div>`;P.classList.toggle('has',!!ids.length);
  if(!ids.length){P.innerHTML='<h2>Your stalls</h2><p class="slot">Pick a blue stall</p>'+line(t?'Tap a blue stall':'Choose a type, or tap the map',`${n} free, ${(t?t.from:'from USD 1,400').replace(/^[FP]/,c=>c.toLowerCase())}`);return}
@@ -41,7 +45,7 @@ function tray(){const P=$('pick'),ids=[...picks.keys()],t=T(),n=stalls.filter(s=
  P.innerHTML='<h2>Your stalls</h2>'+line(ids.length===1?'1 stall picked':`${ids.length} stalls picked`,'Tap more to add them')+'<ul class="mine">'+ids.map(id=>{const s=get(id),k=picks.get(id);
   return `<li><b>${id}</b><span class="as">${kind(id)}</span><span class="ty">${k?`<select class="field" data-id="${id}" aria-label="Type for stall ${id}"><option value="bare"${k==='bare'?' selected':''}>Bare space</option><option value="booth"${k==='booth'?' selected':''}>Booth</option></select>`:size[s.c]}</span><span class="p">${cost(id)?usd(cost(id)):'On request'}</span><button type="button" class="x icon-btn" data-id="${id}" aria-label="Remove stall ${id}">×</button></li>`}).join('')+
  `</ul><p class="total"><span>Total before GST</span><b>${sum?usd(sum)+(ask?`<small> + ${ask} on request</small>`:''):'On request'}</b></p><a class="btn" href="https://wa.me/9607701090?text=${encodeURIComponent(msg)}">Send on WhatsApp</a>
- <p class="fine">Your stall is booked when we confirm it. <a href="mailto:info@marineexpo.mv?subject=${encodeURIComponent('Stall booking: '+ids.join(', '))}&body=${encodeURIComponent(msg)}">Send by email</a></p>`;
+ <p class="fine">Your stall is booked when we confirm it. <a href="mailto:info@marineexpo.mv?subject=${encodeURIComponent('Stall booking: '+ids.join(', '))}&body=${encodeURIComponent(msg)}">Send by email</a></p>${early?'<p class="fine">Backdrops and raised floors cost 18% more after 5&nbsp;January. <a href="exhibit.html#extras">See extras</a></p>':''}`;
  P.querySelectorAll('.x').forEach(b=>b.onclick=()=>{const i=ids.indexOf(b.dataset.id);toggle(b.dataset.id);const x=P.querySelectorAll('.x');(x[Math.min(i,x.length-1)]||$('types').children[1]).focus({preventScroll:true})});
  P.querySelectorAll('select').forEach(e=>e.onchange=()=>{picks.set(e.dataset.id,e.value);say(`Stall ${e.dataset.id}: ${usd(cost(e.dataset.id))}`);tray();P.querySelector(`select[data-id="${e.dataset.id}"]`).focus()})}
 

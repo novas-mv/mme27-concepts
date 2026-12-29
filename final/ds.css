@@ -3,15 +3,19 @@
    See it at design-system.html. Pages use these parts; site.css only lays them out. */
 :root{
  /* colour */
- --blue:#0E63AA;--blue-dark:#0B5290;--cyan:#00AFEF;--yellow:#FFCC29;--ink:#071B2E;--soft:#3B5068;
- --paper:#F4F7FA;--white:#fff;--tint:#E1ECF5;--tint-dark:#CFE1F0;--line:#D5DEE7;--edge:#8FA2B3;--taken:#BCCBD8;--sea:#E3F0F9;
+ /* colour steps: 1 is lightest, 9 is darkest. The brand colours are blue 7, cyan 5 and yellow 3 */
+ --blue-1:#EDF4FD;--blue-2:#DAE8F8;--blue-3:#BED5EF;--blue-4:#9CBEE3;--blue-5:#77A4D4;--blue-6:#4A84C0;--blue-7:#0E63AA;--blue-8:#00457C;--blue-9:#002A4F;
+ --cyan-1:#E7F6FF;--cyan-2:#CBECFF;--cyan-3:#A0DCFE;--cyan-4:#6AC7F8;--cyan-5:#00AFEF;--cyan-6:#008BBF;--cyan-7:#006991;--cyan-8:#004A68;--cyan-9:#002D42;
+ --yellow-1:#FFF3D3;--yellow-2:#FFE49E;--yellow-3:#FFCC29;--yellow-4:#E7B211;--yellow-5:#CA9703;--yellow-6:#A57700;--yellow-7:#7F5800;--yellow-8:#5C3D00;--yellow-9:#3A2300;
+ --blue:var(--blue-7);--cyan:var(--cyan-5);--yellow:var(--yellow-3);--ink:#071B2E;--soft:#3B5068;
+ --paper:#F4F7FA;--white:#fff;--line:#D5DEE7;--edge:#8FA2B3;--taken:#BCCBD8;--sea:#E3F0F9;
  /* space, the Radix scale */
  --space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-5:24px;--space-6:32px;--space-7:40px;--space-8:48px;--space-9:64px;
  /* shape */
  --radius:0;
- /* controls: two heights, one border, one focus ring. --on is the colour of the choice that is on */
- --control:48px;--control-small:44px;--outline:var(--ink);--border:2px solid var(--outline);--ring:var(--blue);
- --on:var(--ink);--on-text:#fff;--on-ring:var(--yellow);
+ /* controls: two heights, one border, one focus ring. Three levels: solid blue is first (and the choice that is on), --second is a pale fill, .quiet is blue text */
+ --control:48px;--control-small:44px;--outline:var(--blue-7);--border:1px solid var(--outline);--ring:var(--blue);
+ --on:var(--blue-7);--on-text:#fff;--on-ring:var(--yellow);--second:var(--blue-2);--second-text:var(--ink);--second-hover:var(--blue-3);
  /* type */
  --display:'Clash Display',sans-serif;--text:Roboto,system-ui,sans-serif;--label:700 16px/1.2 var(--text);
  /* depth and motion */
@@ -20,26 +24,28 @@
 :focus-visible{outline:3px solid var(--ring);outline-offset:3px}
 .blue,.dark,.foot{--ring:var(--yellow)}
 
-/* Button: blue for the main action, .line for the second one, .white on blue or on a photo, .small in tight places */
+/* Button: blue for the main action, .line (pale fill) for the second one, .quiet (blue text) for the third, .line.white on the map, .white on blue or on a photo, .small in tight places */
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:var(--control);padding:var(--space-2) var(--space-5);border-radius:var(--radius);border:2px solid var(--blue);background:var(--blue);color:#fff;font:var(--label);text-decoration:none;white-space:nowrap;cursor:pointer;transition:transform .14s var(--ease),background .14s}
 .btn:active{transform:scale(.97)}
-.btn.line{background:transparent;border-color:var(--outline);color:var(--ink)}
 .btn.white{background:#fff;border-color:#fff;color:var(--ink)}
+.btn.line{background:var(--second);border-color:var(--second);color:var(--second-text)}
+.btn.quiet{background:none;border-color:transparent;padding-inline:0;color:var(--blue);text-decoration:underline;text-underline-offset:4px}
 .btn.small{min-height:var(--control-small);padding:var(--space-2) var(--space-4)}
-@media (hover:hover){.btn:hover{background:var(--blue-dark)}.btn.line:hover{background:#fff}.btn.white:hover{background:var(--tint)}}
-.btn.line.white{background:#fff;border-color:var(--outline)}.btn[aria-pressed=true].line{background:var(--on);color:var(--on-text)}
+@media (hover:hover){.btn:hover{background:var(--blue-8)}.btn.white:hover{background:var(--blue-2)}.btn.line:hover{background:var(--second-hover)}.btn.line.white:hover{background:var(--second)}.btn.quiet:hover{background:none;color:var(--blue-8)}}
+.btn.line.white{background:#fff;border-color:#fff;color:var(--blue)}.btn[aria-pressed=true].line{background:var(--on);border-color:var(--outline);color:var(--on-text)}
 
 /* Icon button: one sign, same height as a small button */
 .icon-btn{width:var(--control-small);height:var(--control-small);flex:none;display:grid;place-items:center;border:0;border-radius:var(--radius);background:none;color:var(--ink);font:400 26px/1 var(--text);cursor:pointer}
-.icon-btn.line{width:var(--control);height:var(--control);border:var(--border);background:#fff}
-@media (hover:hover){.icon-btn:hover{background:var(--tint)}}
+.icon-btn.line{width:var(--control);height:var(--control);color:var(--blue)}
+@media (hover:hover){.icon-btn:hover{background:var(--blue-2)}}
 
 /* Segmented control: two or three choices, one is on. The ring sits inside, so it never cuts into its neighbour */
-.seg{display:inline-flex;flex:none;height:var(--control);border:var(--border);border-radius:var(--radius);background:#fff}
+.seg{display:inline-flex;flex:none;height:var(--control);border-radius:var(--radius);background:var(--second)}
+.stage .seg{background:#fff}
 .seg>*{display:grid;place-items:center;min-width:var(--control-small);padding:0 var(--space-4);border:0;border-radius:var(--radius);background:none;color:var(--ink);font:var(--label);text-decoration:none;white-space:nowrap;cursor:pointer}
 .seg>:focus-visible{outline-offset:-5px}
 .seg>[aria-current=true],.seg>[aria-pressed=true]{background:var(--on);color:var(--on-text);--ring:var(--on-ring)}
-@media (hover:hover){.seg>:not([aria-current=true],[aria-pressed=true]):hover{background:var(--tint)}}
+@media (hover:hover){.seg>:not([aria-current=true],[aria-pressed=true]):hover{background:var(--second-hover)}}
 
 /* Text field and select */
 .field{min-width:0;height:var(--control);padding:0 var(--space-4);border:var(--border);border-radius:var(--radius);background:#fff;color:var(--ink);font:400 17px var(--text);-webkit-appearance:none;appearance:none}
@@ -47,9 +53,9 @@
 select.field{height:var(--control-small);padding-right:30px;font:500 16px var(--text);cursor:pointer;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%23071B2E' stroke-width='2'%3E%3Cpath d='m1 1 5 5 5-5'/%3E%3C/svg%3E") no-repeat right 12px center}
 
 /* Filter chip */
-.chip{min-height:var(--control);padding:0 var(--space-4);border:0;border-radius:var(--radius);background:var(--tint);color:var(--ink);font:500 16px var(--text);white-space:nowrap;cursor:pointer}
+.chip{min-height:var(--control);padding:0 var(--space-4);border:0;border-radius:var(--radius);background:var(--second);color:var(--second-text);font:500 16px var(--text);white-space:nowrap;cursor:pointer}
 .chip[aria-pressed=true]{background:var(--on);color:var(--on-text)}
-@media (hover:hover){.chip:not([aria-pressed=true]):hover{background:var(--tint-dark)}}
+@media (hover:hover){.chip:not([aria-pressed=true]):hover{background:var(--second-hover)}}
 
 /* Text button */
 .link{min-height:var(--control-small);border:0;background:none;color:inherit;font:var(--label);text-decoration:underline;text-underline-offset:4px;cursor:pointer}

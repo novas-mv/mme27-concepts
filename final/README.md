@@ -9,3 +9,4 @@ Seven pages, plus `design-system.html` for the team (not in the menu). Shapes, c
 - Pages have `noindex` until launch.
 
 - Photos come in 800, 1200 and 1600 px. Phones get the smaller clips (`media/*-s.mp4`, 480 px wide). Add all sizes when you add media.
+- `sponsors.js` is the one list of sponsors: level, name, title, logo and stall. Home and Exhibitors both read it. The names come from photos of the MME 2026 stage wall and must be checked. To add a logo, put the image in `media/logos` and set `logo`. The stall numbers are sample data.

@@ -1,16 +1,20 @@
 // Exhibitors: a read-only list with a floor plan. #list shows one line each, #plan opens the floor plan, #S5 opens it at that stall, anything else is the cards
 (()=>{
+sponsors.forEach(p=>{const s=p.stall&&get(p.stall);if(s)Object.assign(s,{name:p.name,logo:p.logo||"",level:p.level,title:p.title||levels[p.level]})});
 let zone=null,query='',view=null,left={};
 const who=stalls.filter(s=>s.name).sort((a,b)=>a.name.localeCompare(b.name,'en',{numeric:true})),free=stalls.filter(s=>s.s==='free').length;
 const Z=()=>zones.find(z=>z.id===zone),match=s=>!!s.name&&(!Z()||Z().cats.includes(s.c))&&(s.name+' '+s.id).toLowerCase().includes(query);
 const M=stallMap({target:Z,active:s=>!!s.name,name:s=>`${s.name}, stall ${s.id}, ${area[s.c]}`,
  room:()=>M.phone()?{l:12,r:12,t:16,b:M.flat()?62:104}:{l:30,r:30,t:26,b:76},
- tag:s=>[`${s.id} · ${area[s.c]}`,s.name||(s.s==='hold'?'On hold':'Free')],
+ tag:s=>[`${s.id} · ${s.title||area[s.c]}`,s.name||(s.s==='hold'?'On hold':'Free')],
  all(){M.select(null);setZone(null)},blank(){M.select(null)},
  hit(s){if(M.far(s)&&!M.sel)return setZone(zones.find(z=>z.cats.includes(s.c)).id);M.select(M.sel===s.id?null:s.id)}});
 
-function list(){$('who').innerHTML='<p class="note">Sample list. The logos are from past expos. Nobody here is confirmed for 2027 yet.</p>'+(zones.map(z=>{const r=who.filter(s=>z.cats.includes(s.c)&&match(s));return r.length?`<section><h2>${z.name} <span>${r.length}</span></h2><ul>${r.map(s=>`<li><a class="ex" href="#${s.id}" aria-label="${safe(s.name)}, stall ${s.id}. Show on the floor plan"><span class="logo">${s.logo?`<img src="${s.logo}" alt="" loading="lazy">`:'Logo'}</span><b>${safe(s.name)}</b><span class="no">${s.id}</span></a></li>`).join('')}</ul></section>`:''}).join('')||'<p class="lead">No match. Try a shorter name, or a stall number such as S5.</p>')}
-function plan(){const n=who.filter(match).length;stalls.forEach(s=>s.g.classList.toggle('off',(!!Z()||!!query)&&!match(s)));$('found').hidden=!query;$('found').textContent=n?`${n} found`:'No match'}
+const card=s=>`<li${s.level?` class="is-${s.level}"`:''}><a class="ex" href="#${s.id}" aria-label="${safe(s.name)}${s.level?', '+s.title:''}, stall ${s.id}. Show on the floor plan">${s.level==='main'||s.level==='co'?`<span class="tag">${s.title}</span>`:''}<span class="logo">${s.logo?`<img src="${s.logo}" alt="" loading="lazy">`:s.level?`<span class="mark">${safe(s.name)}</span>`:'Logo'}</span><b>${safe(s.name)}${s.level?`<small>${s.title}</small>`:''}</b><span class="no">${s.id}</span></a></li>`;
+const group=(n,r)=>r.length?`<section><h2>${n} <span>${r.length}</span></h2><ul>${r.map(card).join('')}</ul></section>`:'';
+const order=Object.keys(levels);
+function list(){$('who').innerHTML='<p class="note">Sample list. The logos are from past expos. Nobody here is confirmed for 2027 yet.</p>'+(group('Sponsors',who.filter(s=>s.level&&match(s)).sort((a,b)=>order.indexOf(a.level)-order.indexOf(b.level)))+zones.map(z=>group(z.name,who.filter(s=>!s.level&&z.cats.includes(s.c)&&match(s)))).join('')||'<p class="lead">No match. Try a shorter name, or a stall number such as S5.</p>')}
+function plan(){const n=who.filter(match).length;stalls.forEach(s=>s.g.classList.toggle('spo',!!s.level));stalls.forEach(s=>s.g.classList.toggle('off',(!!Z()||!!query)&&!match(s)));$('found').hidden=!query;$('found').textContent=n?`${n} found`:'No match'}
 function render(){list();plan();$('zones').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',(b.dataset.z||null)===zone))}
 function setZone(z){zone=z;render();if(view==='plan')M.frame();else pin();say(`${z?Z().name:'Whole park'}: ${who.filter(match).length} exhibitors`)}
 // After a filter, start at the top of the results

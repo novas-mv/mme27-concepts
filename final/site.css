@@ -149,12 +149,12 @@ main{overflow-x:clip}
 /* a hand of tickets */
 .hand{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.3fr);gap:clamp(32px,4vw,64px);align-items:center;overflow-x:clip}
 .fan{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:20px 10px 70px}
-.fan .ticket{min-height:320px;margin:0 -8px}
+.fan .ticket{filter:var(--shadow-top-cut);min-height:320px;margin:0 -8px}
 .fan .ticket.up:nth-child(1){z-index:1}.fan .ticket.up:nth-child(2){z-index:2}  /* never covers the next price */
 .fan .ticket:nth-child(1){--r:-6deg;margin-top:30px}.fan .ticket:nth-child(2){--r:2deg;margin-top:-14px;z-index:2}.fan .ticket:nth-child(3){--r:7deg;margin-top:52px;margin-bottom:-52px;z-index:3}
 /* days pinned up */
 .pinned{margin-bottom:60px}
-.pinned .card::before{content:"";position:absolute;left:50%;top:14px;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:var(--yellow);box-shadow:0 3px 4px rgba(7,27,46,.35)}
+.pinned .card::before{content:"";position:absolute;left:50%;top:14px;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:var(--yellow);box-shadow:0 1px 2px rgba(7,27,46,.4)}
 .pinned .card{position:relative;transform-origin:50% 20px}
 .pinned .card:nth-child(1){--r:-2.5deg}.pinned .card:nth-child(2){--r:1.5deg;margin-top:44px;margin-bottom:-44px}.pinned .card:nth-child(3){--r:-1.5deg;margin-top:10px;margin-bottom:-10px}.pinned .card:nth-child(4){--r:3deg;margin-top:54px;margin-bottom:-54px}
 
@@ -265,7 +265,7 @@ main{overflow-x:clip}
 .st2.free:focus-visible rect{stroke:var(--ink);stroke-width:2.4}
 .st2[aria-pressed=true] rect,.st2[aria-pressed=true]:hover rect{fill:var(--yellow);stroke:var(--ink);stroke-width:1.6}.st2[aria-pressed=true] text{fill:var(--ink)}
 .st2.off{opacity:.35}.st2.off[aria-pressed=true]{opacity:1}
-.stage .card,.stage .types button{box-shadow:0 2px 4px rgba(7,27,46,.12),0 14px 34px rgba(7,27,46,.2)}
+.stage .card,.stage .types button{box-shadow:var(--shadow-float)}
 .dock{position:absolute;left:24px;top:22px;bottom:22px;width:372px;display:flex;flex-direction:column;gap:16px;pointer-events:none}
 .dock,.listbox,.zoomer,.stage .key{z-index:2}.listbox:hover{z-index:2!important}
 .dock>*{pointer-events:auto}
@@ -274,7 +274,8 @@ main{overflow-x:clip}
 .dock .types button{padding:12px 14px;font-size:15px}.dock .types b{font-size:18px;white-space:nowrap}.dock .types .from,.dock .types .n{grid-column:1/-1;margin:0}.dock .types .from{margin-top:4px}
 .dock .pick{min-height:0;display:flex;flex-direction:column;padding:18px 20px}
 .dock .pick h2{margin-bottom:10px;font-size:22px}.dock .mine{flex:0 1 auto;max-height:none;min-height:54px}.dock .slot{padding:14px}
-.stage .key{position:absolute;right:24px;bottom:24px;margin:0;background:#fff;padding:10px 16px;box-shadow:var(--shadow);font-size:15px;gap:6px 18px}
+.zoomer>*{box-shadow:var(--shadow-float)}
+.stage .key{position:absolute;right:24px;bottom:24px;margin:0;background:#fff;padding:10px 16px;box-shadow:var(--shadow-float);font-size:15px;gap:6px 18px}
 .key .h{border:1px dashed #6B7C8B;background:#fff}
 .zoomer{position:absolute;left:420px;bottom:24px;display:flex;gap:10px}
 .zoomer .seg button{font-size:24px;line-height:1;padding:0}
@@ -308,7 +309,7 @@ main{overflow-x:clip}
 .plan .zoomer{left:var(--pad)}.plan .key{right:var(--pad)}.key .o{background:#fff;border:1px solid var(--edge)}
 .plan .st2:not(.sold){cursor:default}.plan .st2:not(.sold) rect{fill:#fff!important;stroke:var(--edge);stroke-width:.8;stroke-dasharray:none}.plan .st2:not(.sold) text{fill:#56646F;font-weight:400}.plan .st2.sold{cursor:pointer;outline:none}.plan .st2.sold rect{fill:var(--blue);stroke:none}.plan .st2.sold text{fill:#fff;font-weight:700}.plan .st2.sold:hover rect{fill:var(--ink)}.plan .st2.sold:focus-visible rect{stroke:var(--ink);stroke-width:2.4}
 .plan .st2.off{opacity:.25}.plan .st2.sel{opacity:1}.plan .st2.sel rect{fill:var(--yellow)!important;stroke:var(--ink);stroke-width:1.6}.plan .st2.sel text{fill:var(--ink)!important}
-.found{position:absolute;left:var(--pad);top:18px;background:#fff;box-shadow:var(--shadow);padding:8px 14px;font-weight:700;margin:0}
+.found{position:absolute;left:var(--pad);top:18px;background:#fff;box-shadow:var(--shadow-float);padding:8px 14px;font-weight:700;margin:0}
 .dock.none h1{font-size:36px}.dock.none .pick p{margin:0 0 4px}.dock.none .pick p b{display:none}.stage:has(.dock.none) .key{display:none}
 @media (max-width:860px),(max-height:520px){.dock.none .pick p b{display:block}}
 
@@ -335,7 +336,7 @@ main{overflow-x:clip}
 @media (max-width:860px){
  .bar{padding:10px 20px}.bar .logo img{height:44px}
  .bar .menu{display:grid;width:var(--control-small);height:var(--control-small)}.bar .right .btn{min-height:var(--control-small);padding:10px 16px}
- .bar nav{display:none;position:absolute;left:0;right:0;top:100%;margin:0;flex-direction:column;gap:0;background:#fff;box-shadow:var(--shadow);padding:6px 20px 14px}
+ .bar nav{display:none;position:absolute;left:0;right:0;top:100%;margin:0;flex-direction:column;gap:0;background:#fff;box-shadow:var(--shadow-float);padding:6px 20px 14px}
  .bar nav.open{display:flex}
  .bar nav a{padding:14px 0;font-size:19px;border:0;border-bottom:1px solid var(--line)}.bar nav a:last-child{border:0}
  .bar nav a:nth-child(n){rotate:none}.bar nav a::before{display:none}.bar nav a[aria-current=page]{color:var(--blue)}
@@ -380,7 +381,7 @@ main{overflow-x:clip}
  .stage{height:calc(100svh - var(--bar,64px) - 34px);min-height:480px}
  .dock{inset:0;width:auto;display:block}.dock h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
  .stage .key{right:8px;left:8px;bottom:calc(8px + var(--pick,56px));justify-content:center;flex-wrap:nowrap;gap:clamp(6px,2.4vw,14px);font-size:14px;padding:7px 4px;white-space:nowrap}.stage .key i{width:18px;height:14px}
- .zoomer{left:8px;right:8px;bottom:calc(52px + var(--pick,56px));gap:8px;justify-content:center;pointer-events:none}.zoomer>*{pointer-events:auto;box-shadow:var(--shadow)}.stage:has(.pick.has) .zoomer{bottom:calc(18px + var(--pick,56px))}
+ .zoomer{left:8px;right:8px;bottom:calc(52px + var(--pick,56px));gap:8px;justify-content:center;pointer-events:none}.zoomer>*{pointer-events:auto}.stage:has(.pick.has) .zoomer{bottom:calc(18px + var(--pick,56px))}
  .listbox .rows li{grid-template-columns:64px minmax(0,1fr) 92px;gap:4px 10px}.listbox .rows .p{grid-column:2;grid-row:2;text-align:left}.listbox .rows .btn{grid-column:3;grid-row:1/3}
  .listbox h2{font-size:21px;line-height:1.1;padding-right:80px;min-height:32px;margin-bottom:10px}
  .zoomer .btn{padding-inline:var(--space-4)}
@@ -411,7 +412,7 @@ main{overflow-x:clip}
  .dock.none{justify-content:flex-end}.dock.none .types{display:none}.dock.none .pick{padding:14px 16px 18px}.dock.none .pick .btn{width:100%}
 }
 @media (max-height:520px){
- .dock .pick,.dock .pick.has{width:340px;margin:0 0 8px 8px;box-shadow:var(--shadow)}
+ .dock .pick,.dock .pick.has{width:340px;margin:0 0 8px 8px;box-shadow:var(--shadow-float)}
  .stage:has(.dock) .listbox{inset:54px 0 0 356px}
 }
 @media (max-width:860px){

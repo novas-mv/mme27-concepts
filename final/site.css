@@ -64,14 +64,15 @@ em{font-style:normal;color:var(--blue)}
 .card h2{font-size:32px}
 .card p{margin-top:10px}
 .card .btn{margin-top:20px}
-.ticket{background:#fff;color:var(--ink);padding:30px;display:flex;flex-direction:column;
+.ticket{--fill:#fff;--stub:142px;position:relative;isolation:isolate;filter:var(--shadow-cut);color:var(--ink);padding:30px;display:flex;flex-direction:column}
+.ticket::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--fill);
  -webkit-mask:radial-gradient(circle 13px at 0 calc(100% - var(--stub)),#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 13px at 100% calc(100% - var(--stub)),#0000 98%,#000) right/51% 100% no-repeat;
- mask:radial-gradient(circle 13px at 0 calc(100% - var(--stub)),#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 13px at 100% calc(100% - var(--stub)),#0000 98%,#000) right/51% 100% no-repeat;--stub:142px}
+ mask:radial-gradient(circle 13px at 0 calc(100% - var(--stub)),#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 13px at 100% calc(100% - var(--stub)),#0000 98%,#000) right/51% 100% no-repeat}
 .ticket p{margin:10px 0 28px}
 .ticket .price{margin-top:auto;height:calc(var(--stub) - 30px);padding-top:22px;border-top:2px dashed var(--edge);font:700 clamp(44px,4vw,60px)/1 var(--display);letter-spacing:-.02em}
 .ticket .price small{font:500 16px var(--text);letter-spacing:0;margin-left:8px}
 .ticket .price span{display:block;font:500 16px/1.4 var(--text);letter-spacing:0;color:var(--soft);margin-top:8px}
-.ticket.y{background:var(--yellow)}.ticket.y .price{border-color:rgba(7,27,46,.4)}.ticket.y .price span{color:var(--ink)}
+.ticket.y{--fill:var(--yellow)}.ticket.y .price{border-color:rgba(7,27,46,.4)}.ticket.y .price span{color:var(--ink)}
 
 .stall .ticket{--stub:212px}.ticket .ask-price{font-size:clamp(26px,2.3vw,34px);line-height:1.15}.ask-price .btn{display:flex;width:max-content}
 .ticket .btn{margin-top:18px;letter-spacing:0}
@@ -138,7 +139,7 @@ em{font-style:normal;color:var(--blue)}
 .last{display:grid;grid-template-columns:minmax(0,350px) minmax(0,1fr);gap:clamp(40px,7vw,120px);align-items:center}
 .last .clip>.ph{--r:-4deg}
 .nums{margin-top:36px}
-.strip{width:max-content;max-width:100%;background:#fff;color:var(--ink);padding:12px 24px 14px;font-size:19px;display:flex;align-items:baseline;flex-wrap:wrap;gap:0 14px}
+.strip{width:max-content;max-width:100%;background:#fff;box-shadow:var(--shadow);color:var(--ink);padding:12px 24px 14px;font-size:19px;display:flex;align-items:baseline;flex-wrap:wrap;gap:0 14px}
 .strip b{font:700 clamp(46px,5.4vw,84px)/1 var(--display);letter-spacing:-.02em}
 .strip:nth-child(1){--r:-2deg;background:var(--yellow)}.strip:nth-child(2){--r:1.5deg;margin-left:16%}.strip:nth-child(3){--r:-1deg;margin-left:5%;background:var(--cyan)}.strip:nth-child(4){--r:2deg;margin-left:20%}
 /* sentences with photos in them */
@@ -190,6 +191,7 @@ main{overflow-x:clip}
 .titles{display:flex;flex-wrap:wrap;gap:20px 16px;margin-top:48px}
 .titles li{rotate:var(--r)}
 .titles li:nth-child(4n+1){--r:-2deg}.titles li:nth-child(4n+2){--r:1.5deg}.titles li:nth-child(4n+3){--r:-1deg;margin-top:10px}.titles li:nth-child(4n){--r:2.5deg}
+.titles li{filter:var(--shadow-cut)}
 .titles li>*{display:block;background:#fff;padding:18px 24px 16px 38px;clip-path:polygon(14px 0,100% 0,100% 100%,14px 100%,0 50%);text-decoration:none;font-size:16px;color:var(--blue);transition:scale .25s var(--slap)}
 .titles b{display:block;font:600 24px/1.1 var(--display);color:var(--ink)}
 .titles a:hover{background:var(--yellow);color:var(--ink);scale:1.06}

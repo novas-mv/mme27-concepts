@@ -1,5 +1,6 @@
 /* MME27 design system. Base: Radix Themes (radix-ui.com/themes): its 9-step space scale and its "none" radius setting. No package to install.
-   One rule for shape: every corner is square. Paper (cards, tickets, tags, photos) tilts and has a shadow. Controls stay straight.
+   One rule for shape: every corner is square. Loose paper (cards, photos, tickets, tags, strips, sponsor titles) tilts and has a shadow.
+   Flat things have none: buttons, moving bands, small photos in headings. Things that float on the map keep a shadow. Controls stay straight.
    See it at design-system.html. Pages use these parts; site.css only lays them out. */
 :root{
  /* colour */
@@ -19,7 +20,7 @@
  /* type */
  --display:'Clash Display',sans-serif;--text:Roboto,system-ui,sans-serif;--label:700 16px/1.2 var(--text);
  /* depth and motion */
- --shadow:0 14px 34px rgba(7,27,46,.18);--ease:cubic-bezier(.23,1,.32,1);--slap:cubic-bezier(.34,1.45,.64,1)}
+ --shadow:0 14px 34px rgba(7,27,46,.18);--shadow-cut:drop-shadow(0 14px 17px rgba(7,27,46,.18));--ease:cubic-bezier(.23,1,.32,1);--slap:cubic-bezier(.34,1.45,.64,1)}
 
 :focus-visible{outline:3px solid var(--ring);outline-offset:3px}
 .blue,.dark,.foot{--ring:var(--yellow)}
@@ -62,6 +63,8 @@ select.field{height:var(--control-small);padding-right:30px;font:500 16px var(--
 
 /* Paper: square corners, a small tilt (--r) and a shadow */
 .card{background:#fff;color:var(--ink);padding:clamp(24px,2.2vw,34px);border-radius:var(--radius);box-shadow:var(--shadow)}
-.tag{background:var(--yellow);color:var(--ink);padding:14px 20px 12px 34px;clip-path:polygon(14px 0,100% 0,100% 100%,14px 100%,0 50%);font:700 clamp(22px,2.2vw,34px)/1.05 var(--display);white-space:nowrap;width:max-content}
+/* A cut shape cuts off its own shadow. So ::before is the cut paper, and the part itself has the shadow */
+.tag{--fill:var(--yellow);position:relative;isolation:isolate;filter:var(--shadow-cut);color:var(--ink);padding:14px 20px 12px 34px;font:700 clamp(22px,2.2vw,34px)/1.05 var(--display);white-space:nowrap;width:max-content}
 .tag small{display:block;font:500 15px/1.3 var(--text)}
-.tag.wt{background:#fff}.tag.wt small{color:var(--soft)}
+.tag::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--fill);clip-path:polygon(14px 0,100% 0,100% 100%,14px 100%,0 50%)}
+.tag.wt{--fill:#fff}.tag.wt small{color:var(--soft)}
